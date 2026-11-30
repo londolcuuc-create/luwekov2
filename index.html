@@ -30,12 +30,17 @@
     *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
+      width: 100%;
       max-width: 100%;
+      overflow-x: hidden;
       overflow-x: clip;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       color: #0f172a;
       background-color: #ffffff;
       -webkit-text-size-adjust: 100%;
+    }
+    section, header, footer, main {
+      max-width: 100%;
     }
 
     h1, h2, h3, h4, .font-display {
@@ -207,7 +212,7 @@
   </header>
 
   <!-- MOBILE DRAWER -->
-  <div id="mobileNavDrawer" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs overscroll-contain">
+  <div id="mobileNavDrawer" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm overscroll-contain">
     <div class="ml-auto w-[84vw] max-w-xs h-full bg-white shadow-2xl flex flex-col justify-between p-5 overflow-y-auto">
       <div>
         <div class="flex items-center justify-between pb-4 border-b border-slate-100">
@@ -249,7 +254,7 @@
     <section class="hero-clean-bg border-b border-slate-100 py-14 sm:py-20 lg:py-28">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div class="lg:col-span-6 space-y-6">
+          <div class="lg:col-span-6 min-w-0 space-y-6">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-xs font-semibold text-slate-700">
               <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
               <span>Český vývoj softwaru od roku 2002</span>
@@ -281,7 +286,7 @@
           </div>
 
           <!-- Clean Terminal Card -->
-          <div class="lg:col-span-6">
+          <div class="lg:col-span-6 min-w-0">
             <div class="lwk-navy-bg rounded-2xl border border-slate-800 shadow-xl overflow-hidden">
               <div class="px-4 py-3 bg-slate-950/60 border-b border-slate-800 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5 min-w-0">
@@ -296,7 +301,7 @@
                   <button type="button" onclick="switchTerminalScenario(2)" class="term-tab min-h-[28px] px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-slate-800 text-slate-300">AR</button>
                 </div>
               </div>
-              <div id="liveTerminalBody" class="p-5 sm:p-6 font-mono text-xs sm:text-[13px] leading-relaxed space-y-2 min-h-[225px] text-slate-200"></div>
+              <div id="liveTerminalBody" class="p-4 sm:p-6 font-mono text-[11px] sm:text-[13px] leading-relaxed space-y-2 min-h-[210px] text-slate-200 break-words"></div>
             </div>
           </div>
         </div>
@@ -370,7 +375,7 @@
             </p>
           </div>
 
-          <div id="showcaseTabsContainer" class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+          <div id="showcaseTabsContainer" class="grid grid-cols-1 xs:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto">
             <button type="button" onclick="selectShowcaseTab(0)" class="showcase-tab lwk-dark-btn ripple-host min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold">1. Webové portály</button>
             <button type="button" onclick="selectShowcaseTab(1)" class="showcase-tab ripple-host min-h-[42px] px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold">2. Mobilní Android</button>
             <button type="button" onclick="selectShowcaseTab(2)" class="showcase-tab ripple-host min-h-[42px] px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold">3. Rozšířená realita</button>
@@ -456,7 +461,7 @@
         </div>
 
         <div class="mt-8 grid lg:grid-cols-12 gap-6 items-start">
-          <div class="lg:col-span-7 bg-slate-800/60 border border-slate-700/80 rounded-2xl p-5 sm:p-7 space-y-5">
+          <div class="lg:col-span-7 min-w-0 bg-slate-800/60 border border-slate-700/80 rounded-2xl p-5 sm:p-7 space-y-5">
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">1. Typ řešení</label>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="calcTypeGroup">
@@ -499,7 +504,7 @@
             </div>
           </div>
 
-          <div class="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-6 sm:p-7 space-y-5">
+          <div class="lg:col-span-5 min-w-0 bg-white text-slate-900 rounded-2xl p-6 sm:p-7 space-y-5">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
               <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Orientační odhad</span>
               <span class="text-xs font-semibold text-emerald-700">100 % kódů v ceně</span>
@@ -567,7 +572,7 @@
     <section id="o-nas" class="py-16 sm:py-24 bg-slate-50/70 border-b border-slate-100 reveal-on-scroll">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <div class="lg:col-span-5 space-y-4">
+          <div class="lg:col-span-5 min-w-0 space-y-4">
             <span class="text-xs font-bold uppercase tracking-widest text-blue-600">O nás</span>
             <h2 class="font-display font-extrabold text-[clamp(1.5rem,3.4vw,2.25rem)] text-slate-900 leading-tight">
               Férový vývoj od roku 2002
@@ -577,7 +582,7 @@
             </p>
           </div>
 
-          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+          <div class="lg:col-span-7 min-w-0 grid sm:grid-cols-2 gap-4">
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80">
               <div class="text-xs font-bold text-blue-600">01 · Konzultace</div>
               <div class="mt-1 font-bold text-sm text-slate-900">Pochopení vašich potřeb</div>
@@ -607,7 +612,7 @@
     <section id="kontakt" class="py-16 sm:py-24 bg-white reveal-on-scroll">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <div class="lg:col-span-5 space-y-5">
+          <div class="lg:col-span-5 min-w-0 space-y-5">
             <div>
               <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Kontakt</span>
               <h2 class="mt-2 font-display font-extrabold text-[clamp(1.5rem,3.4vw,2.25rem)] text-slate-900 leading-tight">
@@ -634,7 +639,7 @@
             </div>
           </div>
 
-          <div class="lg:col-span-7">
+          <div class="lg:col-span-7 min-w-0">
             <form id="contactForm" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm space-y-4">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -711,7 +716,7 @@
   </footer>
 
   <!-- PROJECT DETAIL MODAL -->
-  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overscroll-contain">
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overscroll-contain">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full max-h-[90dvh] overflow-y-auto p-6 shadow-2xl">
       <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
         <div>
@@ -730,7 +735,7 @@
   </div>
 
   <!-- ADMIN LOGIN MODAL -->
-  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overscroll-contain">
+  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overscroll-contain">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-sm w-full p-6 shadow-2xl">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
         <h3 class="font-display font-bold text-base text-slate-900">Admin přihlášení</h3>
@@ -751,7 +756,7 @@
   </div>
 
   <!-- ADD / EDIT REFERENCE MODAL -->
-  <div id="refEditorModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overscroll-contain">
+  <div id="refEditorModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overscroll-contain">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full max-h-[90dvh] overflow-y-auto p-6 shadow-2xl">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
         <h3 id="refEditorTitle" class="font-display font-bold text-base text-slate-900">Nová reference</h3>
@@ -789,7 +794,7 @@
   </div>
 
   <!-- SHOWCASE HEADER EDITOR MODAL -->
-  <div id="showcaseHeaderModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overscroll-contain">
+  <div id="showcaseHeaderModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overscroll-contain">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-2xl">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
         <h3 class="font-display font-bold text-base text-slate-900">Upravit hlavičku sekce</h3>
@@ -817,7 +822,7 @@
   </div>
 
   <!-- SHOWCASE TAB ITEM EDITOR MODAL -->
-  <div id="showcaseItemModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overscroll-contain">
+  <div id="showcaseItemModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overscroll-contain">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[90dvh] overflow-y-auto p-6 shadow-2xl">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
         <h3 id="showcaseItemModalTitle" class="font-display font-bold text-base text-slate-900">Upravit záložku</h3>
@@ -894,7 +899,7 @@
   </div>
 
   <!-- PRIVACY MODAL -->
-  <div id="privacyModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overscroll-contain">
+  <div id="privacyModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overscroll-contain">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-2xl">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
         <h3 class="font-display font-bold text-base text-slate-900">Ochrana osobních údajů</h3>
@@ -1168,7 +1173,7 @@
             </div>
           </div>
 
-          <div class="lg:col-span-6">
+          <div class="lg:col-span-6 min-w-0">
             <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-6 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
                 <span class="font-display font-bold text-xs sm:text-sm text-slate-800">${escapeHtml(d.mockupTitle)}</span>
@@ -1176,7 +1181,7 @@
               </div>
               <div class="grid grid-cols-1 xs:grid-cols-3 gap-2.5 sm:gap-3">
                 ${(d.metrics || []).map(m => `
-                  <div class="bg-white rounded-xl border border-slate-200/90 p-3 sm:p-3.5 shadow-2xs">
+                  <div class="bg-white rounded-xl border border-slate-200/90 p-3 sm:p-3.5 shadow-sm">
                     <div class="text-[11px] text-slate-500 font-medium">${escapeHtml(m.label)}</div>
                     <div class="font-display font-extrabold text-base sm:text-lg text-slate-900 mt-1">${escapeHtml(m.val)}</div>
                     <div class="text-[11px] font-bold text-blue-600 mt-0.5">${escapeHtml(m.trend)}</div>
@@ -1710,17 +1715,26 @@
           references = [...defaultReferences];
         }
       } catch (err) {
-        references = [...defaultReferences];
+        try {
+          const cachedRefs = localStorage.getItem('lwk_references_v1');
+          references = cachedRefs ? JSON.parse(cachedRefs) : [...defaultReferences];
+        } catch (_) {
+          references = [...defaultReferences];
+        }
       }
       renderReferences(false);
     }
 
     async function saveReferencesToServer() {
+      try { localStorage.setItem('lwk_references_v1', JSON.stringify(references)); } catch (_) {}
       const res = await fetch('/api/references', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(references)
       });
+      if (res.status === 404 || res.status === 405) {
+        return; // Saved locally in static hosting mode
+      }
       if (!res.ok) {
         if (res.status === 401) {
           isAdmin = false;
@@ -1846,6 +1860,19 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ password })
         });
+        if (res.status === 404 || res.status === 405) {
+          // Static hosting fallback (Azure Static Web Apps without Node.js API)
+          if (password === 'luweko2026' || password === 'admin') {
+            isAdmin = true;
+            closeModal('adminLoginModal');
+            updateAdminUI();
+            showToast('Přihlášeno v režimu statického webu (změny se ukládají v prohlížeči).');
+            return;
+          }
+          errBox.textContent = 'Nesprávné heslo (výchozí pro statický web: luweko2026).';
+          errBox.classList.remove('hidden');
+          return;
+        }
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
           errBox.textContent = data.error || 'Nesprávné heslo.';
@@ -1857,7 +1884,14 @@
         updateAdminUI();
         showToast('Úspěšně přihlášeno do administrace.');
       } catch (err) {
-        errBox.textContent = 'Server neodpovídá. Ověřte, že běží node server.js.';
+        if (password === 'luweko2026' || password === 'admin') {
+          isAdmin = true;
+          closeModal('adminLoginModal');
+          updateAdminUI();
+          showToast('Přihlášeno v lokálním režimu.');
+          return;
+        }
+        errBox.textContent = 'Server neodpovídá.';
         errBox.classList.remove('hidden');
       }
     });
@@ -1928,6 +1962,24 @@
             requestCv: document.getElementById('contactCv').checked
           })
         });
+        if (res.status === 404 || res.status === 405) {
+          const name = document.getElementById('contactName').value.trim();
+          const company = document.getElementById('contactCompany').value.trim();
+          const email = document.getElementById('contactEmail').value.trim();
+          const phone = document.getElementById('contactPhone').value.trim();
+          const topic = document.getElementById('contactTopic').value;
+          const message = document.getElementById('contactMessage').value.trim();
+          const cv = document.getElementById('contactCv').checked ? 'Ano' : 'Ne';
+          const subject = encodeURIComponent(`Poptávka LUWEKO: ${topic}${company ? ' (' + company + ')' : ''}`);
+          const body = encodeURIComponent(
+            `Jméno: ${name}\nFirma: ${company || '-'}\nE-mail: ${email}\nTelefon: ${phone || '-'}\nOblast: ${topic}\nZaslat CV: ${cv}\n\nZpráva:\n${message}`
+          );
+          window.location.href = `mailto:info@luweko.cz?subject=${subject}&body=${body}`;
+          statusBox.className = 'rounded-xl p-4 text-sm font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800';
+          statusBox.textContent = 'Otevíráme váš e-mailový klient s předvyplněnou poptávkou pro info@luweko.cz.';
+          statusBox.classList.remove('hidden');
+          return;
+        }
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.error || 'Odeslání e-mailu se nezdařilo.');
 
