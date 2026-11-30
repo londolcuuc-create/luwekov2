@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>LUWEKO APPLICATIONS | Vývoj aplikací na míru</title>
+  <meta name="description" content="Rodinná softwarová společnost od roku 2002. Webové, mobilní a AR aplikace na míru. 100 % zdrojových kódů a odpověď do 3 hodin." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          screens: { xs: '420px' },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+      background-color: #ffffff;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+
+    /* Clean, airy subtle ambient hero */
+    .hero-clean-bg {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.06), transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(245, 158, 11, 0.06), transparent 45%),
+        #ffffff;
+    }
+
+    .lwk-navy-bg { background-color: #0f172a !important; color: #ffffff !important; }
+    .lwk-blue-btn { background-color: #2563eb !important; color: #ffffff !important; }
+    .lwk-blue-btn:hover { background-color: #1d4ed8 !important; }
+    .lwk-dark-btn { background-color: #0f172a !important; color: #ffffff !important; }
+    .lwk-dark-btn:hover { background-color: #1e293b !important; }
+    .lwk-logo-badge {
+      background-color: #0f172a !important;
+      border: 2px solid #facc15 !important;
+      color: #facc15 !important;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translate3d(0%, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 36s linear infinite;
+      will-change: transform;
+    }
+    .marquee-wrapper:hover .marquee-track,
+    .marquee-paused .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes slideInFromRight {
+      0% { opacity: 0; transform: translateX(20px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .animate-slide-right {
+      opacity: 0;
+      animation: slideInFromRight 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes drawerSlideRight {
+      0% { opacity: 0; transform: translateX(40px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .drawer-enter-right {
+      animation: drawerSlideRight 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes sectionFocusShift {
+      0% { opacity: 0.7; transform: translateX(10px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .section-arrive { animation: sectionFocusShift 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+
+    .ripple-host {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .ripple-host:active { transform: scale(0.98); }
+
+    .click-ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      transform: scale(0);
+      animation: rippleWave 0.5s ease-out forwards;
+      pointer-events: none;
+    }
+    .click-ripple-dark { background: rgba(37, 99, 235, 0.15); }
+    @keyframes rippleWave { to { transform: scale(3.4); opacity: 0; } }
+
+    @keyframes cursorBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .terminal-cursor {
+      display: inline-block;
+      width: 7px;
+      height: 14px;
+      background-color: #facc15;
+      vertical-align: middle;
+      animation: cursorBlink 1s infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none !important; }
+      .reveal-on-scroll { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- MINIMAL TOP BAR -->
+  <div class="bg-slate-50 text-slate-600 text-xs border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 truncate">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+        <span class="font-medium truncate">Od roku 2002 • 100 % zdrojových kódů • Odpověď do 3 hod</span>
+      </div>
+      <a href="mailto:info@luweko.cz" class="font-semibold text-slate-800 hover:text-blue-600 transition-colors shrink-0">
+        info@luweko.cz
+      </a>
+    </div>
+  </div>
+
+  <!-- CLEAN STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+      <a href="javascript:void(0)" data-scroll="#top" class="flex items-center gap-2.5 shrink-0">
+        <div class="lwk-logo-badge w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center">
+          <span class="font-display font-extrabold text-xs tracking-tight">LWK</span>
+        </div>
+        <div class="leading-none">
+          <div class="font-display font-extrabold text-base tracking-tight text-slate-900">LUWEKO</div>
+          <div class="text-[10px] font-semibold tracking-[0.18em] text-slate-400 uppercase mt-0.5">Applications</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="javascript:void(0)" data-scroll="#sluzby" class="hover:text-slate-900 transition-colors py-2">Služby</a>
+        <a href="javascript:void(0)" data-scroll="#pod-kapotou" class="hover:text-slate-900 transition-colors py-2">Ukázky</a>
+        <a href="javascript:void(0)" data-scroll="#kalkulacka" class="hover:text-slate-900 transition-colors py-2">Kalkulačka</a>
+        <a href="javascript:void(0)" data-scroll="#reference" class="hover:text-slate-900 transition-colors py-2">Reference</a>
+        <a href="javascript:void(0)" data-scroll="#o-nas" class="hover:text-slate-900 transition-colors py-2">O nás</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="javascript:void(0)" data-scroll="#kontakt" class="lwk-blue-btn ripple-host hidden sm:inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold">
+          Poptat projekt
+        </a>
+
+        <button id="headerAdminBtn" type="button" onclick="openAdminModal()" class="ripple-host hidden sm:inline-flex items-center gap-1.5 min-h-[40px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold">
+          <span>Admin</span>
+        </button>
+
+        <div id="headerAdminActive" class="hidden items-center gap-1.5">
+          <span class="inline-flex items-center gap-1.5 min-h-[38px] px-2.5 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span>Admin</span>
+          </span>
+          <button type="button" onclick="logoutAdmin()" class="ripple-host hidden sm:inline-flex items-center min-h-[38px] px-2.5 py-1 rounded-xl border border-slate-200 hover:bg-rose-50 hover:text-rose-700 text-slate-600 text-xs font-semibold">
+            Odhlásit
+          </button>
+        </div>
+
+        <button id="mobileAdminQuickBtn" type="button" onclick="openAdminModal()" aria-label="Admin" class="ripple-host sm:hidden min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-xl border border-slate-200 text-slate-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" onclick="toggleMobileDrawer()" aria-label="Menu" class="lwk-dark-btn ripple-host lg:hidden min-w-[40px] min-h-[40px] inline-flex items-center justify-center px-3 rounded-xl text-xs font-semibold">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div id="mobileNavDrawer" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs overscroll-contain">
+    <div class="ml-auto w-[84vw] max-w-xs h-full bg-white shadow-2xl flex flex-col justify-between p-5 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+          <span class="font-display font-extrabold text-base text-slate-900">LUWEKO</span>
+          <button type="button" onclick="closeMobileDrawer()" aria-label="Zavřít" class="min-w-[40px] min-h-[40px] rounded-xl border border-slate-200 text-slate-600">✕</button>
+        </div>
+
+        <nav class="mt-4 flex flex-col gap-1">
+          <a href="javascript:void(0)" data-scroll="#sluzby" class="px-3 py-3 rounded-xl font-semibold text-sm text-slate-800 hover:bg-slate-50">Služby</a>
+          <a href="javascript:void(0)" data-scroll="#pod-kapotou" class="px-3 py-3 rounded-xl font-semibold text-sm text-slate-800 hover:bg-slate-50">Ukázky řešení</a>
+          <a href="javascript:void(0)" data-scroll="#kalkulacka" class="px-3 py-3 rounded-xl font-semibold text-sm text-slate-800 hover:bg-slate-50">Kalkulačka</a>
+          <a href="javascript:void(0)" data-scroll="#reference" class="px-3 py-3 rounded-xl font-semibold text-sm text-slate-800 hover:bg-slate-50">Reference</a>
+          <a href="javascript:void(0)" data-scroll="#o-nas" class="px-3 py-3 rounded-xl font-semibold text-sm text-slate-800 hover:bg-slate-50">O nás</a>
+          <a href="javascript:void(0)" data-scroll="#kontakt" class="px-3 py-3 rounded-xl font-semibold text-sm text-slate-800 hover:bg-slate-50">Kontakt</a>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 space-y-2.5">
+        <a href="javascript:void(0)" data-scroll="#kontakt" class="lwk-blue-btn w-full min-h-[44px] inline-flex items-center justify-center rounded-xl text-sm font-semibold">
+          Poptat projekt
+        </a>
+        <div id="mobileDrawerAdminOut">
+          <button type="button" onclick="closeMobileDrawer(); openAdminModal();" class="w-full min-h-[42px] rounded-xl border border-slate-200 text-slate-700 font-semibold text-xs">
+            Admin přihlášení
+          </button>
+        </div>
+        <div id="mobileDrawerAdminIn" class="hidden space-y-2">
+          <button type="button" onclick="logoutAdmin(); closeMobileDrawer();" class="w-full min-h-[42px] rounded-xl bg-rose-50 text-rose-700 font-semibold text-xs">
+            Odhlásit se
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="top">
+    <!-- CLEAN & AIRY HERO -->
+    <section class="hero-clean-bg border-b border-slate-100 py-14 sm:py-20 lg:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-xs font-semibold text-slate-700">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+              <span>Český vývoj softwaru od roku 2002</span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-[clamp(2rem,4.8vw,3.25rem)] tracking-tight text-slate-900 leading-[1.12]">
+              Aplikace na míru bez šablon a závazků
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+              Vyvíjíme webové portály, informační systémy, Android i AR aplikace. Po předání vlastníte <strong class="text-slate-900 font-semibold">100 % zdrojových kódů</strong>.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+              <a href="javascript:void(0)" data-scroll="#kontakt" class="lwk-blue-btn ripple-host inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl font-semibold text-sm sm:text-base shadow-sm">
+                <span>Nezávazná poptávka</span>
+                <span>→</span>
+              </a>
+              <a href="javascript:void(0)" data-scroll="#kalkulacka" class="ripple-host inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-semibold text-sm sm:text-base">
+                Odhad ceny za 30 s
+              </a>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-500">
+              <span>✓ Odpověď do 3 hodin</span>
+              <span>✓ 100 % zdrojových kódů</span>
+              <span>✓ „Zázraky do 3 dnů“</span>
+            </div>
+          </div>
+
+          <!-- Clean Terminal Card -->
+          <div class="lg:col-span-6">
+            <div class="lwk-navy-bg rounded-2xl border border-slate-800 shadow-xl overflow-hidden">
+              <div class="px-4 py-3 bg-slate-950/60 border-b border-slate-800 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span id="terminalTabTitle" class="ml-2 font-mono text-xs text-slate-400 truncate">~/luweko/b2b-portal</span>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" onclick="switchTerminalScenario(0)" class="term-tab min-h-[28px] px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-blue-600 text-white">Web</button>
+                  <button type="button" onclick="switchTerminalScenario(1)" class="term-tab min-h-[28px] px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-slate-800 text-slate-300">Android</button>
+                  <button type="button" onclick="switchTerminalScenario(2)" class="term-tab min-h-[28px] px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-slate-800 text-slate-300">AR</button>
+                </div>
+              </div>
+              <div id="liveTerminalBody" class="p-5 sm:p-6 font-mono text-xs sm:text-[13px] leading-relaxed space-y-2 min-h-[225px] text-slate-200"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIET CLIENT MARQUEE -->
+    <section id="klienti" class="py-5 bg-slate-50/70 border-b border-slate-100 overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-2.5 flex items-center justify-between">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Vybraní klienti</span>
+        <button id="marqueeToggleBtn" type="button" onclick="toggleMarquee()" class="text-[11px] font-medium text-slate-500 hover:text-slate-900">Pozastavit</button>
+      </div>
+      <div id="clientMarqueeWrap" class="marquee-wrapper relative w-full overflow-hidden">
+        <div class="marquee-track flex items-center gap-3 px-2">
+          <div class="px-4 py-2 rounded-lg bg-white border border-slate-200/80 text-xs font-semibold text-slate-700 shrink-0">Metrostav a.s.</div>
+          <div class="px-4 py-2 rounded-lg bg-white border border-slate-200/80 text-xs font-semibold text-slate-700 shrink-0">NET4GAS, s.r.o.</div>
+          <div class="px-4 py-2 rounded-lg bg-white border border-slate-200/80 text-xs font-semibold text-slate-700 shrink-0">Raiffeisen stavební spořitelna</div>
+          <div class="px-4 py-2 rounded-lg bg-white border border-slate-200/80 text-xs font-semibold text-slate-700 shrink-0">Státní fond životního prostředí ČR</div>
+          <div class="px-4 py-2 rounded-lg bg-white border border-slate-200/80 text-xs font-semibold text-slate-700 shrink-0">Stavební spořitelna České spořitelny</div>
+          <div class="px-4 py-2 rounded-lg bg-white border border-slate-200/80 text-xs font-semibold text-slate-700 shrink-0">Státní fond dopravní infrastruktury</div>
+          <div class="px-4 py-2 rounded-lg bg-white border border-slate-200/80 text-xs font-semibold text-slate-700 shrink-0">Univerzita Karlova v Praze</div>
+          <div class="px-4 py-2 rounded-lg bg-white border border-slate-200/80 text-xs font-semibold text-slate-700 shrink-0">ŠKODA JS a.s.</div>
+          <!-- Duplicate for seamless loop -->
+          <div class="px-4 py-2 rounded-lg bg-white border border-slate-200/80 text-xs font-semibold text-slate-700 shrink-0">Metrostav a.s.</div>
+          <div class="px-4 py-2 rounded-lg bg-white border border-slate-200/80 text-xs font-semibold text-slate-700 shrink-0">NET4GAS, s.r.o.</div>
+          <div class="px-4 py-2 rounded-lg bg-white border border-slate-200/80 text-xs font-semibold text-slate-700 shrink-0">Raiffeisen stavební spořitelna</div>
+          <div class="px-4 py-2 rounded-lg bg-white border border-slate-200/80 text-xs font-semibold text-slate-700 shrink-0">Státní fond životního prostředí ČR</div>
+          <div class="px-4 py-2 rounded-lg bg-white border border-slate-200/80 text-xs font-semibold text-slate-700 shrink-0">Stavební spořitelna České spořitelny</div>
+          <div class="px-4 py-2 rounded-lg bg-white border border-slate-200/80 text-xs font-semibold text-slate-700 shrink-0">Státní fond dopravní infrastruktury</div>
+          <div class="px-4 py-2 rounded-lg bg-white border border-slate-200/80 text-xs font-semibold text-slate-700 shrink-0">Univerzita Karlova v Praze</div>
+          <div class="px-4 py-2 rounded-lg bg-white border border-slate-200/80 text-xs font-semibold text-slate-700 shrink-0">ŠKODA JS a.s.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPACT KEY METRICS -->
+    <section class="py-12 sm:py-16 bg-white border-b border-slate-100 reveal-on-scroll">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div class="p-5 rounded-2xl border border-slate-100 bg-slate-50/50">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-blue-600">24+ let</div>
+            <div class="mt-1 font-semibold text-sm text-slate-900">Praxe od roku 2002</div>
+          </div>
+          <div class="p-5 rounded-2xl border border-slate-100 bg-slate-50/50">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">100 %</div>
+            <div class="mt-1 font-semibold text-sm text-slate-900">Zdrojových kódů</div>
+          </div>
+          <div class="p-5 rounded-2xl border border-slate-100 bg-slate-50/50">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-amber-600">Do 3 hod</div>
+            <div class="mt-1 font-semibold text-sm text-slate-900">Odpověď na e-mail</div>
+          </div>
+          <div class="p-5 rounded-2xl border border-slate-100 bg-slate-50/50">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-600">0 Kč</div>
+            <div class="mt-1 font-semibold text-sm text-slate-900">Licenční poplatky</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE & ADMIN-EDITABLE "POHLED POD KAPOTU" SHOWCASE -->
+    <section id="pod-kapotou" class="py-16 sm:py-24 bg-slate-50/70 border-b border-slate-100 reveal-on-scroll">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div class="max-w-xl">
+            <span id="showcaseSectionEyebrow" class="text-xs font-bold uppercase tracking-widest text-blue-600">Pohled pod kapotu</span>
+            <h2 id="showcaseSectionHeading" class="mt-2 font-display font-extrabold text-[clamp(1.5rem,3.4vw,2.25rem)] text-slate-900 leading-tight">
+              Software, který lidé rádi používají
+            </h2>
+            <p id="showcaseSectionSubtitle" class="mt-2 text-sm sm:text-base text-slate-600">
+              Vyberte oblast a prohlédněte si klíčové parametry řešení.
+            </p>
+          </div>
+
+          <div id="showcaseTabsContainer" class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+            <button type="button" onclick="selectShowcaseTab(0)" class="showcase-tab lwk-dark-btn ripple-host min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold">1. Webové portály</button>
+            <button type="button" onclick="selectShowcaseTab(1)" class="showcase-tab ripple-host min-h-[42px] px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold">2. Mobilní Android</button>
+            <button type="button" onclick="selectShowcaseTab(2)" class="showcase-tab ripple-host min-h-[42px] px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold">3. Rozšířená realita</button>
+            <button type="button" onclick="selectShowcaseTab(3)" class="showcase-tab ripple-host min-h-[42px] px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold">4. Datové sklady</button>
+          </div>
+        </div>
+
+        <!-- ADMIN TOOLBAR FOR "POHLED POD KAPOTU" -->
+        <div id="showcaseAdminToolbar" class="hidden mt-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm font-bold text-amber-950">
+            ✎ Úpravy sekce „Pohled pod kapotu“
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openShowcaseHeaderEditor()" class="ripple-host min-h-[38px] px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs font-semibold">Nadpis sekce</button>
+            <button type="button" onclick="openShowcaseItemEditor(activeShowcaseIdx)" class="lwk-blue-btn ripple-host min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-semibold">Upravit záložku</button>
+            <button type="button" onclick="openShowcaseItemEditor(-1)" class="lwk-dark-btn ripple-host min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-semibold">+ Přidat záložku</button>
+            <button type="button" onclick="resetShowcaseDefaults()" class="ripple-host min-h-[38px] px-3 py-1.5 rounded-xl bg-white border border-rose-200 text-rose-700 text-xs font-semibold">Obnovit</button>
+          </div>
+        </div>
+
+        <div id="showcasePanel" class="mt-6 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-sm p-5 sm:p-8 lg:p-10"></div>
+      </div>
+    </section>
+
+    <!-- CLEAN SERVICES GRID -->
+    <section id="sluzby" class="py-16 sm:py-24 bg-white border-b border-slate-100 reveal-on-scroll">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Služby</span>
+          <h2 class="mt-2 font-display font-extrabold text-[clamp(1.5rem,3.4vw,2.25rem)] text-slate-900 leading-tight">
+            Co pro vás vyvineme
+          </h2>
+        </div>
+
+        <div class="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="rounded-2xl border border-slate-200/90 p-6 hover:border-blue-300 transition-colors">
+            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Webové portály</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Klientské zóny, B2B systémy a rezervační aplikace s přehlednou administrací.</p>
+            <div class="mt-4 text-xs font-medium text-slate-400">ASP.NET MVC • HTML5 • JS</div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200/90 p-6 hover:border-blue-300 transition-colors">
+            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Mobilní Android</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Nativní aplikace do terénu s offline režimem, QR kódy a synchronizací dat.</p>
+            <div class="mt-4 text-xs font-medium text-slate-400">Android SDK • Offline SQLite</div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200/90 p-6 hover:border-blue-300 transition-colors">
+            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Rozšířená realita (AR)</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Vizualizace sítí, 3D katalogů a bodů zájmu přímo nad kamerou telefonu.</p>
+            <div class="mt-4 text-xs font-medium text-slate-400">AREL • QR AR • GPS</div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200/90 p-6 hover:border-blue-300 transition-colors">
+            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Informační systémy</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Zakázkové firemní systémy, schvalovací workflow a evidence zakázek.</p>
+            <div class="mt-4 text-xs font-medium text-slate-400">.NET • MS SQL Server</div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200/90 p-6 hover:border-blue-300 transition-colors">
+            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Datové sklady (DWH)</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Automatické ETL přenosy dat a přehledné manažerské reportingové sestavy.</p>
+            <div class="mt-4 text-xs font-medium text-slate-400">MS SQL • SSIS • SSRS</div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200/90 p-6 hover:border-blue-300 transition-colors">
+            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Integrace a API</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Propojení ERP, účetních a externích databází bez ručního přepisování.</p>
+            <div class="mt-4 text-xs font-medium text-slate-400">REST API • Web Services</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLEAN 30-SECOND CALCULATOR -->
+    <section id="kalkulacka" class="py-16 sm:py-24 bg-slate-900 text-white border-b border-slate-800 reveal-on-scroll">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-yellow-400">Kalkulačka za 30 s</span>
+          <h2 class="mt-2 font-display font-extrabold text-[clamp(1.5rem,3.4vw,2.25rem)] text-white leading-tight">
+            Orientační rozsah a cena projektu
+          </h2>
+        </div>
+
+        <div class="mt-8 grid lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 bg-slate-800/60 border border-slate-700/80 rounded-2xl p-5 sm:p-7 space-y-5">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">1. Typ řešení</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="calcTypeGroup">
+                <button type="button" data-type="web" data-weeks="4" data-price="95 000 Kč" class="calc-type-btn ripple-host text-left p-3.5 rounded-xl border-2 border-yellow-400 bg-slate-900 text-white">
+                  <div class="font-bold text-sm">Webová aplikace / Portál</div>
+                </button>
+                <button type="button" data-type="enterprise" data-weeks="8" data-price="190 000 Kč" class="calc-type-btn ripple-host text-left p-3.5 rounded-xl border border-slate-700 bg-slate-900/50 text-slate-200">
+                  <div class="font-bold text-sm">Podnikový IS / Datový sklad</div>
+                </button>
+                <button type="button" data-type="mobile" data-weeks="6" data-price="140 000 Kč" class="calc-type-btn ripple-host text-left p-3.5 rounded-xl border border-slate-700 bg-slate-900/50 text-slate-200">
+                  <div class="font-bold text-sm">Mobilní aplikace (Android)</div>
+                </button>
+                <button type="button" data-type="ar" data-weeks="7" data-price="165 000 Kč" class="calc-type-btn ripple-host text-left p-3.5 rounded-xl border border-slate-700 bg-slate-900/50 text-slate-200">
+                  <div class="font-bold text-sm">Rozšířená realita (AR)</div>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">2. Rozsah</label>
+              <div class="grid grid-cols-3 gap-2.5" id="calcScaleGroup">
+                <button type="button" data-mult="0.8" data-label="Menší / MVP" class="calc-scale-btn ripple-host min-h-[42px] py-2 px-3 rounded-xl border border-slate-700 bg-slate-900/50 text-xs sm:text-sm font-semibold text-slate-300">Menší</button>
+                <button type="button" data-mult="1" data-label="Standardní" class="calc-scale-btn ripple-host min-h-[42px] py-2 px-3 rounded-xl border-2 border-yellow-400 bg-slate-900 text-xs sm:text-sm font-bold text-white">Standardní</button>
+                <button type="button" data-mult="1.7" data-label="Rozsáhlý" class="calc-scale-btn ripple-host min-h-[42px] py-2 px-3 rounded-xl border border-slate-700 bg-slate-900/50 text-xs sm:text-sm font-semibold text-slate-300">Rozsáhlý</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">3. Rozšíření</label>
+              <div class="flex flex-wrap gap-2.5">
+                <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700 text-xs sm:text-sm">
+                  <input type="checkbox" class="calc-addon accent-yellow-400 w-4 h-4" data-weeks="1.5" data-name="Napojení na ERP / API" />
+                  <span>Napojení na ERP / API</span>
+                </label>
+                <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700 text-xs sm:text-sm">
+                  <input type="checkbox" class="calc-addon accent-yellow-400 w-4 h-4" data-weeks="1" data-name="Offline režim" />
+                  <span>Offline režim</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-6 sm:p-7 space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Orientační odhad</span>
+              <span class="text-xs font-semibold text-emerald-700">100 % kódů v ceně</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <div class="text-xs text-slate-500">Doba dodání</div>
+                <div id="calcResultTime" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-0.5">4–6 týdnů</div>
+              </div>
+              <div>
+                <div class="text-xs text-slate-500">Investice</div>
+                <div id="calcResultPrice" class="font-display font-extrabold text-xl sm:text-2xl text-blue-600 mt-0.5">od 95 000 Kč</div>
+              </div>
+            </div>
+
+            <div id="calcResultSummary" class="text-xs text-slate-500 leading-relaxed">
+              Webová aplikace / Portál • Standardní rozsah • 100 % zdrojových kódů
+            </div>
+
+            <button type="button" onclick="applyCalculatorToContact()" class="lwk-blue-btn ripple-host w-full min-h-[46px] px-5 py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">
+              <span>Přenést do poptávky</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLEAN REFERENCES SECTION -->
+    <section id="reference" class="py-16 sm:py-24 bg-white border-b border-slate-100 reveal-on-scroll">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Reference</span>
+            <h2 class="mt-2 font-display font-extrabold text-[clamp(1.5rem,3.4vw,2.25rem)] text-slate-900 leading-tight">
+              Realizované projekty
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-filter="all" class="filter-pill lwk-dark-btn ripple-host min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold">
+              Vše (<span id="countAll">16</span>)
+            </button>
+            <button type="button" data-filter="web" class="filter-pill ripple-host min-h-[38px] px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Web</button>
+            <button type="button" data-filter="enterprise" class="filter-pill ripple-host min-h-[38px] px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Enterprise &amp; DWH</button>
+            <button type="button" data-filter="mobile" class="filter-pill ripple-host min-h-[38px] px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Mobilní</button>
+            <button type="button" data-filter="ar" class="filter-pill ripple-host min-h-[38px] px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">AR realita</button>
+          </div>
+        </div>
+
+        <div id="adminToolbar" class="hidden mt-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm font-bold text-amber-950">⚙ Administrace referencí</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openRefEditor()" class="lwk-blue-btn ripple-host min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold">+ Přidat referenci</button>
+            <button type="button" onclick="syncDefaultReferences()" class="ripple-host min-h-[38px] px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs font-semibold">Synchronizovat výchozí</button>
+          </div>
+        </div>
+
+        <div id="referencesGrid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- SIMPLE ABOUT & PROCESS -->
+    <section id="o-nas" class="py-16 sm:py-24 bg-slate-50/70 border-b border-slate-100 reveal-on-scroll">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="text-xs font-bold uppercase tracking-widest text-blue-600">O nás</span>
+            <h2 class="font-display font-extrabold text-[clamp(1.5rem,3.4vw,2.25rem)] text-slate-900 leading-tight">
+              Férový vývoj od roku 2002
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Jednáte přímo s vývojáři. Nepotřebujete stostránkové zadání — pomůžeme vám ho sestavit a předáme hotové dílo včetně 100 % zdrojových kódů.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80">
+              <div class="text-xs font-bold text-blue-600">01 · Konzultace</div>
+              <div class="mt-1 font-bold text-sm text-slate-900">Pochopení vašich potřeb</div>
+              <p class="mt-1 text-xs text-slate-600 leading-relaxed">Navrhneme nejrozumnější technické řešení a jasný harmonogram.</p>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80">
+              <div class="text-xs font-bold text-blue-600">02 · Vývoj</div>
+              <div class="mt-1 font-bold text-sm text-slate-900">Průběžné ukázky</div>
+              <p class="mt-1 text-xs text-slate-600 leading-relaxed">Výsledky vidíte postupně v reálné aplikaci bez překvapení.</p>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80">
+              <div class="text-xs font-bold text-blue-600">03 · Předání</div>
+              <div class="mt-1 font-bold text-sm text-slate-900">100 % zdrojových kódů</div>
+              <p class="mt-1 text-xs text-slate-600 leading-relaxed">Kompletní systém i dokumentace přechází do vašeho vlastnictví.</p>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80">
+              <div class="text-xs font-bold text-blue-600">04 · Podpora</div>
+              <div class="mt-1 font-bold text-sm text-slate-900">Dlouhodobá péče</div>
+              <p class="mt-1 text-xs text-slate-600 leading-relaxed">Zůstáváme po ruce pro další rozvoj i rychlou podporu.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLEAN CONTACT SECTION -->
+    <section id="kontakt" class="py-16 sm:py-24 bg-white reveal-on-scroll">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Kontakt</span>
+              <h2 class="mt-2 font-display font-extrabold text-[clamp(1.5rem,3.4vw,2.25rem)] text-slate-900 leading-tight">
+                Napište nám pár vět
+              </h2>
+              <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Ozveme se vám e-mailem do 3 hodin. Na vyžádání zašleme také CV našich vývojářů.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5 text-sm">
+              <div class="flex justify-between">
+                <span class="text-slate-500">E-mail</span>
+                <a href="mailto:info@luweko.cz" class="font-semibold text-blue-600 hover:underline">info@luweko.cz</a>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Odpověď</span>
+                <span class="font-semibold text-slate-900">Do 3 hodin</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Kódy</span>
+                <span class="font-semibold text-slate-900">100 % klientovi</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="contactForm" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contactName" class="block text-xs font-semibold text-slate-700 mb-1">Jméno a příjmení *</label>
+                  <input id="contactName" type="text" required placeholder="Jan Novák" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                </div>
+                <div>
+                  <label for="contactEmail" class="block text-xs font-semibold text-slate-700 mb-1">E-mail *</label>
+                  <input id="contactEmail" type="email" required placeholder="jan@firma.cz" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contactCompany" class="block text-xs font-semibold text-slate-700 mb-1">Firma</label>
+                  <input id="contactCompany" type="text" placeholder="Název společnosti" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                </div>
+                <div>
+                  <label for="contactPhone" class="block text-xs font-semibold text-slate-700 mb-1">Telefon</label>
+                  <input id="contactPhone" type="tel" placeholder="+420 777 000 000" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                </div>
+              </div>
+
+              <div>
+                <label for="contactTopic" class="block text-xs font-semibold text-slate-700 mb-1">Oblast</label>
+                <select id="contactTopic" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                  <option value="Web aplikace & firemní portály">Web aplikace &amp; portály</option>
+                  <option value="Podnikový informační systém / DWH">Podnikový IS / Datový sklad</option>
+                  <option value="Mobilní aplikace pro Android">Mobilní aplikace pro Android</option>
+                  <option value="Rozšířená realita (AR)">Rozšířená realita (AR)</option>
+                  <option value="Systémová integrace / konzultace">Integrace / Konzultace</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="contactMessage" class="block text-xs font-semibold text-slate-700 mb-1">Zpráva *</label>
+                <textarea id="contactMessage" rows="3" required placeholder="Stručně popište váš záměr..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+              </div>
+
+              <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                <input id="contactCv" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-blue-600" />
+                <span class="text-xs sm:text-sm text-slate-600">Zaslat také CV vašich programátorů</span>
+              </label>
+
+              <div id="contactStatus" class="hidden rounded-xl p-3.5 text-sm font-medium"></div>
+
+              <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <span class="text-xs text-slate-400">
+                  Odesláním souhlasíte se zpracováním údajů (<button type="button" onclick="openPrivacyModal()" class="underline hover:text-slate-700">GDPR</button>).
+                </span>
+                <button id="contactSubmitBtn" type="submit" class="lwk-blue-btn ripple-host w-full sm:w-auto min-h-[46px] px-6 py-2.5 rounded-xl font-semibold text-sm">
+                  Odeslat poptávku
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MINIMAL FOOTER -->
+  <footer class="bg-slate-50 text-slate-500 border-t border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="font-semibold text-slate-800">© 2002–2026 LUWEKO APPLICATIONS</div>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="javascript:void(0)" data-scroll="#sluzby" class="hover:text-slate-900">Služby</a>
+        <a href="javascript:void(0)" data-scroll="#reference" class="hover:text-slate-900">Reference</a>
+        <a href="javascript:void(0)" data-scroll="#kontakt" class="hover:text-slate-900">Kontakt</a>
+        <button type="button" onclick="openPrivacyModal()" class="hover:text-slate-900">GDPR</button>
+        <button type="button" onclick="openAdminModal()" class="font-semibold text-slate-700 hover:text-blue-600">Admin</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overscroll-contain">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full max-h-[90dvh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
+        <div>
+          <span id="detailCategory" class="inline-block px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-xs font-bold">Kategorie</span>
+          <h3 id="detailTitle" class="mt-2 font-display font-bold text-lg sm:text-xl text-slate-900">Název projektu</h3>
+        </div>
+        <button type="button" onclick="closeModal('detailModal')" class="min-w-[38px] min-h-[38px] rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-50">✕</button>
+      </div>
+      <p id="detailDesc" class="mt-4 text-sm text-slate-600 leading-relaxed"></p>
+      <div id="detailTech" class="mt-4 flex flex-wrap gap-1.5"></div>
+      <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end gap-2">
+        <button type="button" onclick="closeModal('detailModal')" class="min-h-[40px] px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold">Zavřít</button>
+        <a href="javascript:void(0)" data-scroll="#kontakt" onclick="closeModal('detailModal')" class="lwk-blue-btn min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center">Poptat podobné</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN LOGIN MODAL -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overscroll-contain">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-sm w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="font-display font-bold text-base text-slate-900">Admin přihlášení</h3>
+        <button type="button" onclick="closeModal('adminLoginModal')" class="min-w-[36px] min-h-[36px] rounded-xl border border-slate-200 text-slate-500">✕</button>
+      </div>
+      <form id="adminLoginForm" class="mt-4 space-y-4">
+        <div>
+          <label for="adminPasswordInput" class="block text-xs font-semibold text-slate-700 mb-1">Heslo</label>
+          <input id="adminPasswordInput" type="password" required placeholder="••••••••" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <div id="adminLoginError" class="hidden p-2.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-semibold"></div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal('adminLoginModal')" class="min-h-[40px] px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold">Zrušit</button>
+          <button type="submit" class="lwk-dark-btn min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold">Přihlásit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT REFERENCE MODAL -->
+  <div id="refEditorModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overscroll-contain">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full max-h-[90dvh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 id="refEditorTitle" class="font-display font-bold text-base text-slate-900">Nová reference</h3>
+        <button type="button" onclick="closeModal('refEditorModal')" class="min-w-[36px] min-h-[36px] rounded-xl border border-slate-200 text-slate-500">✕</button>
+      </div>
+      <form id="refEditorForm" class="mt-4 space-y-3.5">
+        <input type="hidden" id="editRefIndex" value="-1" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Název projektu *</label>
+          <input id="editRefTitle" type="text" required class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Kategorie *</label>
+          <select id="editRefCategory" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+            <option value="web">Web &amp; Portály</option>
+            <option value="enterprise">Enterprise IS &amp; DWH</option>
+            <option value="mobile">Mobilní aplikace</option>
+            <option value="ar">AR realita</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Popis *</label>
+          <textarea id="editRefDesc" rows="3" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Technologie (čárkou)</label>
+          <input id="editRefTech" type="text" placeholder="ASP.NET MVC, MS SQL" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('refEditorModal')" class="min-h-[40px] px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold">Zrušit</button>
+          <button type="submit" class="lwk-blue-btn min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold">Uložit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SHOWCASE HEADER EDITOR MODAL -->
+  <div id="showcaseHeaderModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overscroll-contain">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="font-display font-bold text-base text-slate-900">Upravit hlavičku sekce</h3>
+        <button type="button" onclick="closeModal('showcaseHeaderModal')" class="min-w-[36px] min-h-[36px] rounded-xl border border-slate-200 text-slate-500">✕</button>
+      </div>
+      <form id="showcaseHeaderForm" class="mt-4 space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Horní štítek *</label>
+          <input id="editShowcaseEyebrow" type="text" required class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Nadpis *</label>
+          <input id="editShowcaseHeading" type="text" required class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Podnadpis *</label>
+          <textarea id="editShowcaseSubtitle" rows="2" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('showcaseHeaderModal')" class="min-h-[40px] px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold">Zrušit</button>
+          <button type="submit" class="lwk-blue-btn min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold">Uložit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SHOWCASE TAB ITEM EDITOR MODAL -->
+  <div id="showcaseItemModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overscroll-contain">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[90dvh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 id="showcaseItemModalTitle" class="font-display font-bold text-base text-slate-900">Upravit záložku</h3>
+        <button type="button" onclick="closeModal('showcaseItemModal')" class="min-w-[36px] min-h-[36px] rounded-xl border border-slate-200 text-slate-500">✕</button>
+      </div>
+      <form id="showcaseItemForm" class="mt-4 space-y-3.5">
+        <input type="hidden" id="editShowcaseItemIdx" value="0" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Název záložky *</label>
+            <input id="editScTabLabel" type="text" required class="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Štítek (Badge) *</label>
+            <input id="editScBadge" type="text" required class="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Nadpis karty *</label>
+          <input id="editScTitle" type="text" required class="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Popis *</label>
+          <textarea id="editScDesc" rows="2" required class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Odrážky (jedna na řádek) *</label>
+          <textarea id="editScBullets" rows="3" required class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-sm"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nadpis panelu vpravo *</label>
+            <input id="editScMockupTitle" type="text" required class="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Stav</label>
+            <input id="editScMockupStatus" type="text" value="Online" class="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="text-[11px] font-bold uppercase text-slate-500">3 metriky</div>
+          <div class="grid grid-cols-3 gap-2">
+            <input id="editScM0Label" type="text" placeholder="Popisek 1" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+            <input id="editScM0Val" type="text" placeholder="Hodnota 1" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold" />
+            <input id="editScM0Trend" type="text" placeholder="Štítek 1" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <input id="editScM1Label" type="text" placeholder="Popisek 2" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+            <input id="editScM1Val" type="text" placeholder="Hodnota 2" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold" />
+            <input id="editScM1Trend" type="text" placeholder="Štítek 2" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <input id="editScM2Label" type="text" placeholder="Popisek 3" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+            <input id="editScM2Val" type="text" placeholder="Hodnota 3" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold" />
+            <input id="editScM2Trend" type="text" placeholder="Štítek 3" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Spodní text vlevo</label>
+            <input id="editScFooterLeft" type="text" class="w-full min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-300 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Spodní text vpravo</label>
+            <input id="editScFooterRight" type="text" class="w-full min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-300 text-xs" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('showcaseItemModal')" class="min-h-[40px] px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold">Zrušit</button>
+          <button type="submit" class="lwk-blue-btn min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold">Uložit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PRIVACY MODAL -->
+  <div id="privacyModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overscroll-contain">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="font-display font-bold text-base text-slate-900">Ochrana osobních údajů</h3>
+        <button type="button" onclick="closeModal('privacyModal')" class="min-w-[36px] min-h-[36px] rounded-xl border border-slate-200 text-slate-500">✕</button>
+      </div>
+      <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+        Údaje z kontaktního formuláře zpracovává <strong>LUWEKO APPLICATIONS</strong> výhradně pro vyřízení vaší poptávky a nepředává je třetím stranám.
+      </p>
+      <div class="mt-5 flex justify-end">
+        <button type="button" onclick="closeModal('privacyModal')" class="lwk-dark-btn min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold">Rozumím</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastBanner" class="hidden fixed bottom-4 right-4 z-50 max-w-sm px-4 py-3 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-lg"></div>
+
+  <script>
+    // =========================================================================
+    // 1. LIVING TERMINAL ANIMATION IN HERO
+    // =========================================================================
+    const terminalScenarios = [
+      {
+        tab: '~/luweko/b2b-portal · dotnet deploy',
+        lines: [
+          { type: 'cmd', text: '❯ lwk build --project "Klientský portál & IS" --clean' },
+          { type: 'info', text: '● Analýza databázového schématu MS SQL Server...' },
+          { type: 'info', text: '● Generování REST API & napojení na podnikové ERP' },
+          { type: 'ok', text: '✓ Autentizace, role a auditní stopa ověřeny (18 testů OK)' },
+          { type: 'gold', text: '★ Balíček 100 % zdrojových kódů připraven k předání klientovi' },
+          { type: 'done', text: '✓ Nasazeno v produkci · Odezva serveru 14 ms' }
+        ]
+      },
+      {
+        tab: '~/luweko/android-field · gradle release',
+        lines: [
+          { type: 'cmd', text: '❯ lwk build --target android --offline-sync' },
+          { type: 'info', text: '● Kompilace nativního klienta pro terénní pracovníky...' },
+          { type: 'info', text: '● Šifrovaná lokální SQLite cache + čtečka QR kódů' },
+          { type: 'ok', text: '✓ Obousměrná synchronizace po obnovení signálu (100 %)' },
+          { type: 'gold', text: '★ Předáno včetně podepsaného APK a všech zdrojových kódů' },
+          { type: 'done', text: '✓ Připraveno pro terénní nasazení' }
+        ]
+      },
+      {
+        tab: '~/luweko/ar-visualizer · arel-engine',
+        lines: [
+          { type: 'cmd', text: '❯ lwk build --module "Rozšířená realita (AR)"' },
+          { type: 'info', text: '● Kalibrace GPS, gyroskopu a kamerové vrstvy AREL...' },
+          { type: 'info', text: '● Načítání prostorových GIS bodů a 3D modelů' },
+          { type: 'ok', text: '✓ Přesnost zaměření v reálném prostoru ověřena' },
+          { type: 'gold', text: '★ Kompletní zdrojové kódy i dokumentace předány' },
+          { type: 'done', text: '✓ Aktivní v terénu' }
+        ]
+      }
+    ];
+
+    let activeTermScenario = 0;
+    let termTimer = null;
+
+    function switchTerminalScenario(idx) {
+      activeTermScenario = idx;
+      document.querySelectorAll('.term-tab').forEach((btn, i) => {
+        if (i === idx) {
+          btn.className = 'term-tab min-h-[32px] px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-blue-600 text-white';
+        } else {
+          btn.className = 'term-tab min-h-[32px] px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-slate-800 text-slate-300 hover:text-white';
+        }
+      });
+      playTerminalAnimation(idx);
+    }
+
+    function playTerminalAnimation(idx) {
+      clearTimeout(termTimer);
+      const scenario = terminalScenarios[idx];
+      const body = document.getElementById('liveTerminalBody');
+      const title = document.getElementById('terminalTabTitle');
+      if (!body) return;
+
+      title.textContent = scenario.tab;
+      body.innerHTML = '';
+
+      let step = 0;
+      function appendNextLine() {
+        if (step >= scenario.lines.length) {
+          const cursorLine = document.createElement('div');
+          cursorLine.className = 'pt-1 text-slate-400';
+          cursorLine.innerHTML = '❯ <span class="terminal-cursor"></span>';
+          body.appendChild(cursorLine);
+          return;
+        }
+        const line = scenario.lines[step];
+        const div = document.createElement('div');
+        div.className = 'animate-slide-right';
+        if (line.type === 'cmd') div.className += ' text-white font-semibold';
+        else if (line.type === 'info') div.className += ' text-slate-300';
+        else if (line.type === 'ok') div.className += ' text-emerald-400 font-medium';
+        else if (line.type === 'gold') div.className += ' text-yellow-300 font-semibold';
+        else if (line.type === 'done') div.className += ' text-sky-400 font-semibold pt-1';
+
+        div.textContent = line.text;
+        body.appendChild(div);
+        step++;
+        termTimer = setTimeout(appendNextLine, 400);
+      }
+
+      appendNextLine();
+    }
+
+    // =========================================================================
+    // 2. INTERACTIVE & ADMIN-EDITABLE "POHLED POD KAPOTU" SHOWCASE TABS
+    // =========================================================================
+    const defaultShowcaseConfig = {
+      eyebrow: 'Pohled pod kapotu',
+      heading: 'Software, který lidé rádi používají každý den',
+      subtitle: 'Vyberte oblast a prohlédněte si klíčové parametry řešení.',
+      items: [
+        {
+          tabLabel: '1. Webové portály',
+          badge: 'Webové portály & B2B zóny',
+          title: 'Přehledné portály pro klienty, obchodní sítě i veřejnou správu',
+          desc: 'Rychlé webové aplikace s řízením rolí a přímým napojením na vaše databáze. Přehledné na počítači i na mobilu.',
+          bullets: [
+            'Klientské samoobsluhy, správa smluv a elektronická podání',
+            'Obchodní a makléřské portály s kalkulacemi v reálném čase',
+            'Plná responzivita a předání 100 % zdrojových kódů'
+          ],
+          mockupTitle: 'Klientský & Obchodní portál — Živý přehled',
+          mockupStatus: 'Online',
+          metrics: [
+            { label: 'Aktivní smlouvy', val: '14 820', trend: '+12 %' },
+            { label: 'Odezva systému', val: '18 ms', trend: 'Rychlé' },
+            { label: 'Dostupnost SLA', val: '99,9 %', trend: 'Stabilní' }
+          ],
+          footerLeft: 'Vlastnictví zdrojových kódů po předání:',
+          footerRight: '100 % klient'
+        },
+        {
+          tabLabel: '2. Mobilní Android',
+          badge: 'Mobilní aplikace pro Android',
+          title: 'Spolehlivý nástroj v kapse i tam, kde zrovna není signál',
+          desc: 'Nativní aplikace pro Android do terénu i provozu. Data ukládají lokálně a automaticky synchronizují po připojení.',
+          bullets: [
+            'Plnohodnotný offline režim se šifrovanou databází v zařízení',
+            'Rychlé čtení QR a čárových kódů kamerou telefonu',
+            'Fotodokumentace, elektronický podpis a GPS souřadnice'
+          ],
+          mockupTitle: 'Android Terénní Klient v4.2 — Offline Sync',
+          mockupStatus: 'Online',
+          metrics: [
+            { label: 'Fronta k odeslání', val: '0 položek', trend: 'Synchronizováno' },
+            { label: 'Režim práce', val: 'Offline + Online', trend: 'Aktivní' },
+            { label: 'Zabezpečení', val: 'AES-256 / TLS', trend: 'Ověřeno' }
+          ],
+          footerLeft: 'Vlastnictví zdrojových kódů po předání:',
+          footerRight: '100 % klient'
+        },
+        {
+          tabLabel: '3. Rozšířená realita',
+          badge: 'Rozšířená realita (AR)',
+          title: 'Propojení digitálních dat s reálným světem kolem vás',
+          desc: 'Praktická rozšířená realita — od vizualizace sítí v terénu až po interaktivní 3D katalogy přes QR kód.',
+          bullets: [
+            'Zobrazení technických tras a bodů zájmu nad obrazem kamery',
+            'Interaktivní 3D modely produktů v tištěných katalozích',
+            'Využití senzorů telefonu, GPS a frameworku AREL'
+          ],
+          mockupTitle: 'AR Vizualizace infrastruktury — GPS & Senzorová fúze',
+          mockupStatus: 'Online',
+          metrics: [
+            { label: 'Vykreslování', val: '60 FPS', trend: 'Plynulé' },
+            { label: 'Senzory', val: 'GPS + Gyro + AR', trend: 'Kalibrováno' },
+            { label: 'Platforma', val: 'Android / AREL', trend: 'Nativní' }
+          ],
+          footerLeft: 'Vlastnictví zdrojových kódů po předání:',
+          footerRight: '100 % klient'
+        },
+        {
+          tabLabel: '4. Datové sklady',
+          badge: 'Datové sklady & BI reporting',
+          title: 'Z roztříštěných dat uděláme jasné podklady pro rozhodování',
+          desc: 'Datové sklady (DWH) a automatické ETL přenosy nad MS SQL Serverem pro přesný manažerský reporting.',
+          bullets: [
+            'Automatické stahování a čištění dat z více zdrojových systémů',
+            'Manažerské přehledy, regulatorní výkazy a kontrola čerpání',
+            'Vysoký výkon i nad miliony záznamů'
+          ],
+          mockupTitle: 'Enterprise DWH & Manažerský Reporting',
+          mockupStatus: 'Online',
+          metrics: [
+            { label: 'Zpracované záznamy', val: '12,4 mil.', trend: 'Denní ETL' },
+            { label: 'Chybovost přenosu', val: '0,00 %', trend: 'Kontrolováno' },
+            { label: 'Technologie', val: 'MS SQL / SSIS', trend: 'Standard' }
+          ],
+          footerLeft: 'Vlastnictví zdrojových kódů po předání:',
+          footerRight: '100 % klient'
+        }
+      ]
+    };
+
+    let showcaseConfig = JSON.parse(JSON.stringify(defaultShowcaseConfig));
+    let activeShowcaseIdx = 0;
+
+    function renderShowcaseHeader() {
+      const eb = document.getElementById('showcaseSectionEyebrow');
+      const hd = document.getElementById('showcaseSectionHeading');
+      const sub = document.getElementById('showcaseSectionSubtitle');
+      if (eb) eb.textContent = showcaseConfig.eyebrow;
+      if (hd) hd.textContent = showcaseConfig.heading;
+      if (sub) sub.textContent = showcaseConfig.subtitle;
+    }
+
+    function renderShowcaseTabs() {
+      const container = document.getElementById('showcaseTabsContainer');
+      if (!container) return;
+      container.innerHTML = showcaseConfig.items.map((item, i) => {
+        const isActive = i === activeShowcaseIdx;
+        const cls = isActive
+          ? 'showcase-tab lwk-dark-btn ripple-host min-h-[44px] px-3 sm:px-4 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold text-center'
+          : 'showcase-tab ripple-host min-h-[44px] px-3 sm:px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs sm:text-sm font-semibold text-center hover:bg-slate-50';
+        return `<button type="button" onclick="selectShowcaseTab(${i})" class="${cls}">${escapeHtml(item.tabLabel)}</button>`;
+      }).join('');
+    }
+
+    function selectShowcaseTab(idx) {
+      if (!showcaseConfig.items.length) return;
+      if (idx < 0 || idx >= showcaseConfig.items.length) idx = 0;
+      activeShowcaseIdx = idx;
+      renderShowcaseTabs();
+
+      const d = showcaseConfig.items[idx];
+      const panel = document.getElementById('showcasePanel');
+      if (!panel) return;
+
+      const adminQuickBar = isAdmin ? `
+        <div class="mb-5 pb-3.5 border-b border-amber-200 flex flex-wrap items-center justify-between gap-2 bg-amber-50/80 px-3.5 py-2.5 rounded-xl">
+          <span class="text-xs font-bold text-amber-900">Admin úpravy této záložky (${idx + 1}/${showcaseConfig.items.length})</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openShowcaseItemEditor(${idx})" class="ripple-host min-h-[36px] px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">
+              Upravit obsah
+            </button>
+            ${showcaseConfig.items.length > 1 ? `
+              <button type="button" onclick="deleteShowcaseItem(${idx})" class="ripple-host min-h-[36px] px-3 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold">
+                Smazat záložku
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      ` : '';
+
+      panel.innerHTML = `
+        ${adminQuickBar}
+        <div class="grid lg:grid-cols-12 gap-6 sm:gap-8 items-center animate-slide-right">
+          <div class="lg:col-span-6 space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">${escapeHtml(d.badge)}</span>
+            <h3 class="font-display font-extrabold text-lg sm:text-2xl lg:text-3xl text-slate-900 leading-snug">${escapeHtml(d.title)}</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">${escapeHtml(d.desc)}</p>
+            <ul class="space-y-2.5 pt-1 text-sm text-slate-700">
+              ${(d.bullets || []).map(b => `
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+                  <span>${escapeHtml(b)}</span>
+                </li>
+              `).join('')}
+            </ul>
+            <div class="pt-2">
+              <a href="javascript:void(0)" data-scroll="#kontakt" class="lwk-blue-btn ripple-host w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold">
+                <span>Poptat toto řešení</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                <span class="font-display font-bold text-xs sm:text-sm text-slate-800">${escapeHtml(d.mockupTitle)}</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-bold shrink-0">${escapeHtml(d.mockupStatus || 'Online')}</span>
+              </div>
+              <div class="grid grid-cols-1 xs:grid-cols-3 gap-2.5 sm:gap-3">
+                ${(d.metrics || []).map(m => `
+                  <div class="bg-white rounded-xl border border-slate-200/90 p-3 sm:p-3.5 shadow-2xs">
+                    <div class="text-[11px] text-slate-500 font-medium">${escapeHtml(m.label)}</div>
+                    <div class="font-display font-extrabold text-base sm:text-lg text-slate-900 mt-1">${escapeHtml(m.val)}</div>
+                    <div class="text-[11px] font-bold text-blue-600 mt-0.5">${escapeHtml(m.trend)}</div>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200/90 flex flex-col xs:flex-row xs:items-center justify-between gap-1 text-xs">
+                <span class="text-slate-600 font-medium">${escapeHtml(d.footerLeft || 'Vlastnictví zdrojových kódů po předání:')}</span>
+                <span class="font-bold text-slate-900">${escapeHtml(d.footerRight || '100 % klient')}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function loadShowcaseFromServer() {
+      try {
+        const res = await fetch('/api/showcase');
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.items) && data.items.length > 0) {
+            showcaseConfig = data;
+            renderShowcaseHeader();
+            selectShowcaseTab(0);
+            return;
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const cached = localStorage.getItem('lwk_showcase_v1');
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
+            showcaseConfig = parsed;
+          }
+        }
+      } catch (_) {}
+
+      renderShowcaseHeader();
+      selectShowcaseTab(0);
+    }
+
+    async function saveShowcaseConfig() {
+      try {
+        localStorage.setItem('lwk_showcase_v1', JSON.stringify(showcaseConfig));
+      } catch (_) {}
+
+      try {
+        const res = await fetch('/api/showcase', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(showcaseConfig)
+        });
+        if (res.status === 401) {
+          isAdmin = false;
+          updateAdminUI();
+          throw new Error('Relace vypršela, přihlaste se znovu.');
+        }
+      } catch (err) {
+        if (err && err.message && err.message.includes('Relace vypršela')) {
+          throw err;
+        }
+      }
+    }
+
+    function openShowcaseHeaderEditor() {
+      document.getElementById('editShowcaseEyebrow').value = showcaseConfig.eyebrow || '';
+      document.getElementById('editShowcaseHeading').value = showcaseConfig.heading || '';
+      document.getElementById('editShowcaseSubtitle').value = showcaseConfig.subtitle || '';
+      openModal('showcaseHeaderModal');
+    }
+
+    document.getElementById('showcaseHeaderForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showcaseConfig.eyebrow = document.getElementById('editShowcaseEyebrow').value.trim();
+      showcaseConfig.heading = document.getElementById('editShowcaseHeading').value.trim();
+      showcaseConfig.subtitle = document.getElementById('editShowcaseSubtitle').value.trim();
+      try {
+        await saveShowcaseConfig();
+        renderShowcaseHeader();
+        closeModal('showcaseHeaderModal');
+        showToast('Hlavička sekce „Pohled pod kapotu“ byla uložena.');
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    function openShowcaseItemEditor(idx) {
+      document.getElementById('editShowcaseItemIdx').value = idx;
+      if (idx >= 0 && showcaseConfig.items[idx]) {
+        const item = showcaseConfig.items[idx];
+        document.getElementById('showcaseItemModalTitle').textContent = `Upravit záložku: ${item.tabLabel}`;
+        document.getElementById('editScTabLabel').value = item.tabLabel || '';
+        document.getElementById('editScBadge').value = item.badge || '';
+        document.getElementById('editScTitle').value = item.title || '';
+        document.getElementById('editScDesc').value = item.desc || '';
+        document.getElementById('editScBullets').value = (item.bullets || []).join('\n');
+        document.getElementById('editScMockupTitle').value = item.mockupTitle || '';
+        document.getElementById('editScMockupStatus').value = item.mockupStatus || 'Online';
+
+        const m = item.metrics || [{}, {}, {}];
+        document.getElementById('editScM0Label').value = m[0]?.label || '';
+        document.getElementById('editScM0Val').value = m[0]?.val || '';
+        document.getElementById('editScM0Trend').value = m[0]?.trend || '';
+        document.getElementById('editScM1Label').value = m[1]?.label || '';
+        document.getElementById('editScM1Val').value = m[1]?.val || '';
+        document.getElementById('editScM1Trend').value = m[1]?.trend || '';
+        document.getElementById('editScM2Label').value = m[2]?.label || '';
+        document.getElementById('editScM2Val').value = m[2]?.val || '';
+        document.getElementById('editScM2Trend').value = m[2]?.trend || '';
+
+        document.getElementById('editScFooterLeft').value = item.footerLeft || 'Vlastnictví zdrojových kódů po předání:';
+        document.getElementById('editScFooterRight').value = item.footerRight || '100 % klient';
+      } else {
+        const nextNum = showcaseConfig.items.length + 1;
+        document.getElementById('showcaseItemModalTitle').textContent = 'Přidat novou záložku';
+        document.getElementById('showcaseItemForm').reset();
+        document.getElementById('editShowcaseItemIdx').value = -1;
+        document.getElementById('editScTabLabel').value = `${nextNum}. Nová oblast`;
+        document.getElementById('editScMockupStatus').value = 'Online';
+        document.getElementById('editScFooterLeft').value = 'Vlastnictví zdrojových kódů po předání:';
+        document.getElementById('editScFooterRight').value = '100 % klient';
+      }
+      openModal('showcaseItemModal');
+    }
+
+    document.getElementById('showcaseItemForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('editShowcaseItemIdx').value, 10);
+      const updatedItem = {
+        tabLabel: document.getElementById('editScTabLabel').value.trim(),
+        badge: document.getElementById('editScBadge').value.trim(),
+        title: document.getElementById('editScTitle').value.trim(),
+        desc: document.getElementById('editScDesc').value.trim(),
+        bullets: document.getElementById('editScBullets').value
+          .split(/\r?\n/)
+          .map(s => s.trim())
+          .filter(Boolean),
+        mockupTitle: document.getElementById('editScMockupTitle').value.trim(),
+        mockupStatus: document.getElementById('editScMockupStatus').value.trim() || 'Online',
+        metrics: [
+          {
+            label: document.getElementById('editScM0Label').value.trim(),
+            val: document.getElementById('editScM0Val').value.trim(),
+            trend: document.getElementById('editScM0Trend').value.trim()
+          },
+          {
+            label: document.getElementById('editScM1Label').value.trim(),
+            val: document.getElementById('editScM1Val').value.trim(),
+            trend: document.getElementById('editScM1Trend').value.trim()
+          },
+          {
+            label: document.getElementById('editScM2Label').value.trim(),
+            val: document.getElementById('editScM2Val').value.trim(),
+            trend: document.getElementById('editScM2Trend').value.trim()
+          }
+        ].filter(m => m.label || m.val),
+        footerLeft: document.getElementById('editScFooterLeft').value.trim(),
+        footerRight: document.getElementById('editScFooterRight').value.trim()
+      };
+
+      let targetIdx = idx;
+      if (idx >= 0 && showcaseConfig.items[idx]) {
+        showcaseConfig.items[idx] = updatedItem;
+      } else {
+        showcaseConfig.items.push(updatedItem);
+        targetIdx = showcaseConfig.items.length - 1;
+      }
+
+      try {
+        await saveShowcaseConfig();
+        closeModal('showcaseItemModal');
+        selectShowcaseTab(targetIdx);
+        showToast('Záložka v sekci „Pohled pod kapotu“ byla uložena.');
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    async function deleteShowcaseItem(idx) {
+      if (showcaseConfig.items.length <= 1) {
+        showToast('Alespoň jedna záložka musí zůstat zachována.');
+        return;
+      }
+      if (!confirm('Opravdu chcete tuto záložku odstranit?')) return;
+      showcaseConfig.items.splice(idx, 1);
+      try {
+        await saveShowcaseConfig();
+        selectShowcaseTab(Math.max(0, idx - 1));
+        showToast('Záložka byla odstraněna.');
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function resetShowcaseDefaults() {
+      if (!confirm('Obnovit výchozí texty a záložky sekce „Pohled pod kapotu“?')) return;
+      showcaseConfig = JSON.parse(JSON.stringify(defaultShowcaseConfig));
+      try {
+        await saveShowcaseConfig();
+        renderShowcaseHeader();
+        selectShowcaseTab(0);
+        showToast('Sekce „Pohled pod kapotu“ byla obnovena do výchozího stavu.');
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    // 3. INTERACTIVE 30-SECOND PROJECT CALCULATOR
+    // =========================================================================
+    let calcState = {
+      typeLabel: 'Webová aplikace / Portál',
+      baseWeeks: 4,
+      basePrice: 95000,
+      scaleMult: 1,
+      scaleLabel: 'Standardní'
+    };
+
+    function recalculateProject() {
+      let addonWeeks = 0;
+      const addons = [];
+      document.querySelectorAll('.calc-addon:checked').forEach((cb) => {
+        const w = parseFloat(cb.getAttribute('data-weeks') || '0');
+        const name = cb.getAttribute('data-name');
+        if (w > 0) addonWeeks += w;
+        if (name) addons.push(name);
+      });
+
+      const minWeeks = Math.max(2, Math.round((calcState.baseWeeks + addonWeeks) * calcState.scaleMult));
+      const maxWeeks = minWeeks + 2;
+      const estPrice = Math.round((calcState.basePrice * calcState.scaleMult + addonWeeks * 22000) / 5000) * 5000;
+
+      document.getElementById('calcResultTime').textContent = `${minWeeks}–${maxWeeks} týdnů`;
+      document.getElementById('calcResultPrice').textContent = `od ${estPrice.toLocaleString('cs-CZ')} Kč`;
+      document.getElementById('calcResultSummary').textContent =
+        `${calcState.typeLabel} • ${calcState.scaleLabel} rozsah${addons.length ? ' • ' + addons.join(', ') : ''} • 100 % zdrojových kódů`;
+    }
+
+    document.querySelectorAll('.calc-type-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.calc-type-btn').forEach((b) => {
+          b.className = 'calc-type-btn ripple-host text-left p-4 rounded-2xl border border-slate-700 bg-slate-900/50 hover:border-slate-500 text-slate-200 min-h-[68px]';
+        });
+        btn.className = 'calc-type-btn ripple-host text-left p-4 rounded-2xl border-2 border-yellow-400 bg-slate-900 text-white min-h-[68px]';
+
+        calcState.typeLabel = btn.querySelector('.font-bold').textContent.trim();
+        calcState.baseWeeks = parseFloat(btn.getAttribute('data-weeks'));
+        calcState.basePrice = parseInt(btn.getAttribute('data-price').replace(/\D/g, ''), 10);
+        recalculateProject();
+      });
+    });
+
+    document.querySelectorAll('.calc-scale-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.calc-scale-btn').forEach((b) => {
+          b.className = 'calc-scale-btn ripple-host min-h-[46px] py-3 px-3 rounded-xl border border-slate-700 bg-slate-900/50 text-sm font-semibold text-slate-300';
+        });
+        btn.className = 'calc-scale-btn ripple-host min-h-[46px] py-3 px-3 rounded-xl border-2 border-yellow-400 bg-slate-900 text-sm font-bold text-white';
+
+        calcState.scaleMult = parseFloat(btn.getAttribute('data-mult'));
+        calcState.scaleLabel = btn.getAttribute('data-label');
+        recalculateProject();
+      });
+    });
+
+    document.querySelectorAll('.calc-addon').forEach((cb) => {
+      cb.addEventListener('change', recalculateProject);
+    });
+
+    function applyCalculatorToContact() {
+      const summary = document.getElementById('calcResultSummary').textContent;
+      const time = document.getElementById('calcResultTime').textContent;
+      const msgEl = document.getElementById('contactMessage');
+      msgEl.value = `Dobrý den, mám zájem o nezávaznou konzultaci k projektu:\n• Konfigurace: ${summary}\n• Orientační harmonogram: ${time}\n\nDoplňující informace k našemu záměru: `;
+
+      const contactSec = document.getElementById('kontakt');
+      contactSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => msgEl.focus(), 500);
+    }
+
+    function toggleMarquee() {
+      const wrap = document.getElementById('clientMarqueeWrap');
+      const btn = document.getElementById('marqueeToggleBtn');
+      const paused = wrap.classList.toggle('marquee-paused');
+      btn.textContent = paused ? 'Spustit pohyb' : 'Pozastavit pohyb';
+    }
+
+    // =========================================================================
+    // 4. 16 AUTHENTIC LUWEKO REFERENCES + ADMIN CRUD + BACKEND API
+    // =========================================================================
+    const defaultReferences = [
+      {
+        title: "Informační portál pro obchodníky stavební spořitelny",
+        category: "web",
+        description: "Komplexní webový portál pro podporu obchodní sítě stavební spořitelny s napojením na interní datové zdroje a správou dokumentů.",
+        tech: ["ASP.NET MVC", "MS SQL Server", "HTML5", "JavaScript"]
+      },
+      {
+        title: "Mobilní klient pro obchodní zástupce (Android)",
+        category: "mobile",
+        description: "Nativní mobilní aplikace pro Android umožňující obchodníkům sjednávání smluv a práci s klientskými daty v terénu včetně offline režimu.",
+        tech: ["Android", "SQLite", "Web Services", "Bezpečná synchronizace"]
+      },
+      {
+        title: "Aplikace rozšířené reality (AR) pro plynárenskou infrastrukturu",
+        category: "ar",
+        description: "Vizualizace podzemních tras a technických bodů v reálném prostoru pomocí mobilního zařízení, GPS a senzorové fúze.",
+        tech: ["Android", "AREL", "GPS / Senzory", "GIS data"]
+      },
+      {
+        title: "Datový sklad a manažerský reporting dotačních programů",
+        category: "enterprise",
+        description: "Návrh datového skladu, ETL procesů a analytických sestav pro sledování čerpání a administrace dotačních titulů.",
+        tech: ["MS SQL Server", "SSIS", "SSRS", "DWH"]
+      },
+      {
+        title: "Webový rezervační a objednávkový systém",
+        category: "web",
+        description: "Online rezervační platforma s přehledným kalendářem kapacit, automatickými notifikacemi a administračním rozhraním.",
+        tech: ["ASP.NET MVC", "Entity Framework", "Bootstrap", "MS SQL"]
+      },
+      {
+        title: "Evidence majetku a servisních zásahů s QR kódy",
+        category: "mobile",
+        description: "Mobilní aplikace pro rychlou inventarizaci a hlášení servisních událostí prostřednictvím čtení QR kódů přímo v provozu.",
+        tech: ["Android", "QR Scanner", "REST API", "MS SQL"]
+      },
+      {
+        title: "Interaktivní AR katalog s QR markery",
+        category: "ar",
+        description: "Prezentace 3D modelů produktů v rozšířené realitě po naskenování tištěného katalogu chytrým telefonem nebo tabletem.",
+        tech: ["QR AR", "AREL", "Android", "3D vizualizace"]
+      },
+      {
+        title: "Interní systém pro řízení stavebních zakázek",
+        category: "enterprise",
+        description: "Podnikový informační systém pro sledování rozpočtů, harmonogramů a subdodavatelů na stavebních projektech.",
+        tech: [".NET", "MS SQL Server", "Entity Framework", "Reporting"]
+      },
+      {
+        title: "Akademický a administrativní webový portál",
+        category: "web",
+        description: "Webová aplikace pro správu agendy, publikování výsledků a komunikaci s uživateli v univerzitním prostředí.",
+        tech: ["ASP.NET", "HTML5", "CSS3", "MS SQL"]
+      },
+      {
+        title: "Systémová integrace ERP a externích databází",
+        category: "enterprise",
+        description: "Automatizovaná výměna dat mezi podnikovým ERP, účetnictvím a externími registry bez nutnosti ručního přepisování.",
+        tech: ["Web Services", "SSIS", "MS SQL Server", "XML / JSON"]
+      },
+      {
+        title: "Mobilní aplikace pro kontrolu a audit v terénu",
+        category: "mobile",
+        description: "Nástroj pro terénní inspektory s podporou fotodokumentace, kontrolních checklistů a odesílání protokolů na centrálu.",
+        tech: ["Android", "Offline úložiště", "Web Services"]
+      },
+      {
+        title: "Zákaznická samoobsluha a správa smluv",
+        category: "web",
+        description: "Bezpečná klientská zóna pro online náhled smluv, změny údajů a elektronickou komunikaci se zákaznickým centrem.",
+        tech: ["ASP.NET MVC", "Autentizace", "MS SQL Server"]
+      },
+      {
+        title: "DWH a datové pumpy pro finanční instituci",
+        category: "enterprise",
+        description: "Konsolidace dat z primárních bankovních systémů do analytického skladu pro regulatorní a interní reporting.",
+        tech: ["MS SQL Server", "SSIS", "ETL", "BI"]
+      },
+      {
+        title: "Webová prezentace s redakčním systémem na míru",
+        category: "web",
+        description: "Moderní firemní prezentace optimalizovaná pro mobilní zařízení s intuitivní správou obsahu a novinek.",
+        tech: ["HTML5", "CSS3", "JavaScript", "CMS"]
+      },
+      {
+        title: "Aplikace pro správu dokumentů a schvalovací workflow",
+        category: "enterprise",
+        description: "Elektronický oběh smluv a interních požadavků s řízením přístupových práv a auditní stopou změn.",
+        tech: [".NET", "MS SQL Server", "Workflow"]
+      },
+      {
+        title: "AR navigace a vizualizace bodů zájmu (POI)",
+        category: "ar",
+        description: "Mobilní průvodce zobrazující informační vrstvy nad živým obrazem kamery v závislosti na poloze a orientaci uživatele.",
+        tech: ["AREL", "Android", "GPS", "Kompas / Gyroskop"]
+      }
+    ];
+
+    let references = [...defaultReferences];
+    let currentFilter = 'all';
+    let isAdmin = false;
+
+    const categoryLabels = {
+      web: 'Web & Portály',
+      enterprise: 'Enterprise IS & DWH',
+      mobile: 'Mobilní aplikace',
+      ar: 'AR realita'
+    };
+
+    function showToast(message) {
+      const toast = document.getElementById('toastBanner');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    function updateAdminUI() {
+      const headerBtn = document.getElementById('headerAdminBtn');
+      const headerActive = document.getElementById('headerAdminActive');
+      const mobileQuickBtn = document.getElementById('mobileAdminQuickBtn');
+      const toolbar = document.getElementById('adminToolbar');
+      const showcaseToolbar = document.getElementById('showcaseAdminToolbar');
+      const drawerOut = document.getElementById('mobileDrawerAdminOut');
+      const drawerIn = document.getElementById('mobileDrawerAdminIn');
+
+      if (isAdmin) {
+        headerBtn.classList.add('hidden');
+        headerBtn.classList.remove('sm:inline-flex');
+        if (mobileQuickBtn) mobileQuickBtn.classList.add('hidden');
+        headerActive.classList.remove('hidden');
+        headerActive.classList.add('flex');
+        toolbar.classList.remove('hidden');
+        if (showcaseToolbar) showcaseToolbar.classList.remove('hidden');
+        if (drawerOut) drawerOut.classList.add('hidden');
+        if (drawerIn) drawerIn.classList.remove('hidden');
+      } else {
+        headerBtn.classList.remove('hidden');
+        headerBtn.classList.add('sm:inline-flex');
+        if (mobileQuickBtn) mobileQuickBtn.classList.remove('hidden');
+        headerActive.classList.add('hidden');
+        headerActive.classList.remove('flex');
+        toolbar.classList.add('hidden');
+        if (showcaseToolbar) showcaseToolbar.classList.add('hidden');
+        if (drawerOut) drawerOut.classList.remove('hidden');
+        if (drawerIn) drawerIn.classList.add('hidden');
+      }
+      selectShowcaseTab(activeShowcaseIdx);
+      renderReferences();
+    }
+
+    function renderReferences(animateRight = false) {
+      const grid = document.getElementById('referencesGrid');
+      const countAll = document.getElementById('countAll');
+      if (countAll) countAll.textContent = references.length;
+
+      const filtered = references
+        .map((item, idx) => ({ ...item, _idx: idx }))
+        .filter((item) => currentFilter === 'all' || item.category === currentFilter);
+
+      grid.innerHTML = filtered.map((item, visualIndex) => {
+        const badgeLabel = categoryLabels[item.category] || 'Projekt';
+        const techTags = (item.tech || [])
+          .slice(0, 3)
+          .map(t => `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-medium">${escapeHtml(t)}</span>`)
+          .join('');
+
+        const adminControls = isAdmin ? `
+          <div class="mt-4 pt-3 border-t border-amber-200 flex items-center justify-end gap-2" onclick="event.stopPropagation()">
+            <button type="button" onclick="openRefEditor(${item._idx})" class="ripple-host min-h-[38px] px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold">
+              Upravit
+            </button>
+            <button type="button" onclick="deleteReference(${item._idx})" class="ripple-host min-h-[38px] px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold">
+              Smazat
+            </button>
+          </div>
+        ` : '';
+
+        const animClass = animateRight ? 'animate-slide-right' : '';
+        const animStyle = animateRight ? `style="animation-delay: ${Math.min(visualIndex * 45, 360)}ms"` : '';
+
+        return `
+          <article onclick="openDetailModal(${item._idx})" ${animStyle} class="${animClass} group cursor-pointer rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 hover:border-blue-400 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold">${escapeHtml(badgeLabel)}</span>
+                <span class="text-xs font-semibold text-slate-400 group-hover:text-blue-600 transition-colors shrink-0">Detail →</span>
+              </div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
+                ${escapeHtml(item.title)}
+              </h3>
+              <p class="mt-2.5 text-sm text-slate-600 line-clamp-3 leading-relaxed">
+                ${escapeHtml(item.description)}
+              </p>
+            </div>
+            <div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
+                ${techTags}
+              </div>
+              ${adminControls}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Filter Pill Handling with Slide-In-From-Right Trigger
+    document.querySelectorAll('.filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.filter-pill').forEach((b) => {
+          b.classList.remove('lwk-dark-btn', 'bg-slate-900', 'text-white');
+          b.classList.add('bg-slate-100', 'text-slate-800');
+        });
+        btn.classList.remove('bg-slate-100', 'text-slate-800');
+        btn.classList.add('lwk-dark-btn', 'bg-slate-900', 'text-white');
+        renderReferences(true);
+      });
+    });
+
+    // Load References from Backend API
+    async function loadReferencesFromServer() {
+      try {
+        const res = await fetch('/api/references');
+        if (!res.ok) throw new Error('API nedostupné');
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          references = data;
+        } else {
+          references = [...defaultReferences];
+        }
+      } catch (err) {
+        references = [...defaultReferences];
+      }
+      renderReferences(false);
+    }
+
+    async function saveReferencesToServer() {
+      const res = await fetch('/api/references', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(references)
+      });
+      if (!res.ok) {
+        if (res.status === 401) {
+          isAdmin = false;
+          updateAdminUI();
+          throw new Error('Relace vypršela, přihlaste se znovu.');
+        }
+        throw new Error('Uložení na server selhalo.');
+      }
+    }
+
+    async function syncDefaultReferences() {
+      try {
+        references = [...defaultReferences];
+        await saveReferencesToServer();
+        renderReferences(true);
+        showToast('Všech 16 výchozích referencí bylo uloženo na server.');
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function deleteReference(idx) {
+      if (!confirm('Opravdu chcete tuto referenci smazat?')) return;
+      const backup = [...references];
+      references.splice(idx, 1);
+      try {
+        await saveReferencesToServer();
+        renderReferences(true);
+        showToast('Reference byla smazána.');
+      } catch (err) {
+        references = backup;
+        renderReferences(false);
+        showToast(err.message);
+      }
+    }
+
+    // Modal Helpers + Body Scroll Lock on Mobile
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      const panel = el.firstElementChild;
+      if (panel) {
+        panel.classList.remove('drawer-enter-right');
+        void panel.offsetWidth;
+        panel.classList.add('drawer-enter-right');
+      }
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+      const anyOpen = ['detailModal', 'adminLoginModal', 'refEditorModal', 'showcaseHeaderModal', 'showcaseItemModal', 'privacyModal', 'mobileNavDrawer']
+        .some(mid => !document.getElementById(mid)?.classList.contains('hidden'));
+      if (!anyOpen) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById('mobileNavDrawer');
+      if (drawer.classList.contains('hidden')) {
+        openModal('mobileNavDrawer');
+      } else {
+        closeMobileDrawer();
+      }
+    }
+
+    function closeMobileDrawer() {
+      closeModal('mobileNavDrawer');
+    }
+
+    function openDetailModal(idx) {
+      const item = references[idx];
+      if (!item) return;
+      document.getElementById('detailCategory').textContent = categoryLabels[item.category] || 'Projekt';
+      document.getElementById('detailTitle').textContent = item.title;
+      document.getElementById('detailDesc').textContent = item.description;
+      document.getElementById('detailTech').innerHTML = (item.tech || [])
+        .map(t => `<span class="px-3 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-800 text-xs font-semibold">${escapeHtml(t)}</span>`)
+        .join('');
+      openModal('detailModal');
+    }
+
+    function openAdminModal() {
+      document.getElementById('adminLoginError').classList.add('hidden');
+      document.getElementById('adminPasswordInput').value = '';
+      openModal('adminLoginModal');
+      setTimeout(() => document.getElementById('adminPasswordInput').focus(), 100);
+    }
+
+    function openPrivacyModal() {
+      openModal('privacyModal');
+    }
+
+    function openRefEditor(idx = -1) {
+      document.getElementById('editRefIndex').value = idx;
+      if (idx >= 0 && references[idx]) {
+        document.getElementById('refEditorTitle').textContent = 'Upravit referenci';
+        document.getElementById('editRefTitle').value = references[idx].title;
+        document.getElementById('editRefCategory').value = references[idx].category;
+        document.getElementById('editRefDesc').value = references[idx].description;
+        document.getElementById('editRefTech').value = (references[idx].tech || []).join(', ');
+      } else {
+        document.getElementById('refEditorTitle').textContent = 'Nová reference';
+        document.getElementById('refEditorForm').reset();
+        document.getElementById('editRefIndex').value = -1;
+      }
+      openModal('refEditorModal');
+    }
+
+    // Admin Login Submit
+    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('adminLoginError');
+      errBox.classList.add('hidden');
+      const password = document.getElementById('adminPasswordInput').value;
+
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          errBox.textContent = data.error || 'Nesprávné heslo.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        isAdmin = true;
+        closeModal('adminLoginModal');
+        updateAdminUI();
+        showToast('Úspěšně přihlášeno do administrace.');
+      } catch (err) {
+        errBox.textContent = 'Server neodpovídá. Ověřte, že běží node server.js.';
+        errBox.classList.remove('hidden');
+      }
+    });
+
+    async function logoutAdmin() {
+      try {
+        await fetch('/api/logout', { method: 'POST' });
+      } catch (_) {}
+      isAdmin = false;
+      updateAdminUI();
+      showToast('Byli jste odhlášeni.');
+    }
+
+    // Save Reference Editor Submit
+    document.getElementById('refEditorForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('editRefIndex').value, 10);
+      const item = {
+        title: document.getElementById('editRefTitle').value.trim(),
+        category: document.getElementById('editRefCategory').value,
+        description: document.getElementById('editRefDesc').value.trim(),
+        tech: document.getElementById('editRefTech').value
+          .split(',')
+          .map(s => s.trim())
+          .filter(Boolean)
+      };
+
+      const backup = [...references];
+      if (idx >= 0) {
+        references[idx] = item;
+      } else {
+        references.unshift(item);
+      }
+
+      try {
+        await saveReferencesToServer();
+        closeModal('refEditorModal');
+        renderReferences(true);
+        showToast('Reference byla úspěšně uložena.');
+      } catch (err) {
+        references = backup;
+        showToast(err.message);
+      }
+    });
+
+    // Contact Form Submit -> /api/contact
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusBox = document.getElementById('contactStatus');
+      const submitBtn = document.getElementById('contactSubmitBtn');
+      const originalHtml = submitBtn.innerHTML;
+
+      statusBox.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Odesílám poptávku...</span>';
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: document.getElementById('contactName').value.trim(),
+            company: document.getElementById('contactCompany').value.trim(),
+            email: document.getElementById('contactEmail').value.trim(),
+            phone: document.getElementById('contactPhone').value.trim(),
+            topic: document.getElementById('contactTopic').value,
+            message: document.getElementById('contactMessage').value.trim(),
+            requestCv: document.getElementById('contactCv').checked
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Odeslání e-mailu se nezdařilo.');
+
+        statusBox.className = 'rounded-xl p-4 text-sm font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800';
+        statusBox.textContent = 'Děkujeme! Vaše poptávka byla úspěšně odeslána. Odpovíme vám nejpozději do 3 hodin.';
+        statusBox.classList.remove('hidden');
+        e.target.reset();
+      } catch (err) {
+        statusBox.className = 'rounded-xl p-4 text-sm font-semibold bg-rose-50 border border-rose-200 text-rose-800';
+        statusBox.textContent = err.message || 'Chyba při odesílání. Zkuste to prosím znovu nebo napište přímo na info@luweko.cz.';
+        statusBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalHtml;
+      }
+    });
+
+    // Clean URL Smooth Scrolling + Section Slide-In Arrival (never leaves #hash in URL bar)
+    function stripUrlHash() {
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+
+    stripUrlHash();
+    window.addEventListener('hashchange', () => {
+      const h = window.location.hash;
+      stripUrlHash();
+      if (h) {
+        const el = document.querySelector(h);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[data-scroll], a[href^="#"]');
+      if (!link) return;
+
+      const targetId = link.getAttribute('data-scroll') || link.getAttribute('href');
+      if (!targetId || targetId === '#') return;
+
+      const targetEl = document.querySelector(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        closeMobileDrawer();
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        targetEl.classList.remove('section-arrive');
+        void targetEl.offsetWidth;
+        targetEl.classList.add('section-arrive');
+
+        stripUrlHash();
+      }
+    });
+
+    // Tactile Click Ripple Effect on Buttons & Pills
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.ripple-host, button, a[class*="bg-"]');
+      if (!btn) return;
+
+      btn.classList.add('ripple-host');
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement('span');
+
+      const isLightBtn =
+        btn.classList.contains('bg-white') ||
+        btn.classList.contains('bg-slate-100') ||
+        btn.classList.contains('bg-slate-50');
+
+      ripple.className = 'click-ripple' + (isLightBtn ? ' click-ripple-dark' : '');
+      ripple.style.width = ripple.style.height = `${size}px`;
+      ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+
+      btn.appendChild(ripple);
+      ripple.addEventListener('animationend', () => ripple.remove());
+    });
+
+    // Scroll Reveal Observer
+    const scrollObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.06 });
+
+    document.querySelectorAll('.reveal-on-scroll').forEach((sec) => scrollObserver.observe(sec));
+
+    // Close modals when clicking backdrop or pressing Escape
+    ['detailModal', 'adminLoginModal', 'refEditorModal', 'showcaseHeaderModal', 'showcaseItemModal', 'privacyModal', 'mobileNavDrawer'].forEach((id) => {
+      const backdrop = document.getElementById(id);
+      if (!backdrop) return;
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeModal(id);
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['detailModal', 'adminLoginModal', 'refEditorModal', 'showcaseHeaderModal', 'showcaseItemModal', 'privacyModal', 'mobileNavDrawer'].forEach(closeModal);
+      }
+    });
+
+    // Initial Boot
+    playTerminalAnimation(0);
+    loadShowcaseFromServer();
+    loadReferencesFromServer();
+  </script>
+</body>
+</html>
