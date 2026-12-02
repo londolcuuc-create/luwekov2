@@ -1,0 +1,7 @@
+{
+  "routes": [
+    { "route": "/api/admin/*", "allowedRoles": ["authenticated"] },
+    { "route": "/.auth/login/aad", "statusCode": 404 }
+  ],
+  "platform": { "apiRuntime": "node:20" }
+}
