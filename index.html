@@ -179,6 +179,7 @@
         <a href="javascript:void(0)" data-scroll="#kalkulacka" class="hover:text-slate-900 transition-colors py-2">Kalkulačka</a>
         <a href="javascript:void(0)" data-scroll="#reference" class="hover:text-slate-900 transition-colors py-2">Reference</a>
         <a href="javascript:void(0)" data-scroll="#o-nas" class="hover:text-slate-900 transition-colors py-2">O nás</a>
+        <a href="javascript:void(0)" data-scroll="#rezervace" class="hover:text-slate-900 transition-colors py-2">Rezervace</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
@@ -226,6 +227,7 @@
           <a href="javascript:void(0)" data-scroll="#kalkulacka" class="px-3 py-3 rounded-xl font-semibold text-sm text-slate-800 hover:bg-slate-50">Kalkulačka</a>
           <a href="javascript:void(0)" data-scroll="#reference" class="px-3 py-3 rounded-xl font-semibold text-sm text-slate-800 hover:bg-slate-50">Reference</a>
           <a href="javascript:void(0)" data-scroll="#o-nas" class="px-3 py-3 rounded-xl font-semibold text-sm text-slate-800 hover:bg-slate-50">O nás</a>
+          <a href="javascript:void(0)" data-scroll="#rezervace" class="px-3 py-3 rounded-xl font-semibold text-sm text-slate-800 hover:bg-slate-50">Rezervace</a>
           <a href="javascript:void(0)" data-scroll="#kontakt" class="px-3 py-3 rounded-xl font-semibold text-sm text-slate-800 hover:bg-slate-50">Kontakt</a>
         </nav>
       </div>
@@ -608,6 +610,31 @@
       </div>
     </section>
 
+    <!-- MEETING RESERVATIONS -->
+    <section id="rezervace" class="py-16 sm:py-24 bg-slate-50/70 border-b border-slate-100 reveal-on-scroll">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Rezervace</span>
+        <h2 class="mt-2 font-display font-extrabold text-[clamp(1.5rem,3.4vw,2.25rem)] text-slate-900 leading-tight">Domluvte si schůzku</h2>
+        <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">Vyberte si volný termín a zanechte nám kontakt. Časy jsou uvedeny v čase Praha.</p>
+
+        <div id="reservationAdmin" class="hidden mt-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-4">
+          <div class="text-xs sm:text-sm font-bold text-amber-950">⚙ Administrace rezervací</div>
+          <div class="flex flex-wrap items-end gap-2">
+            <label class="text-xs font-semibold text-slate-700">Datum<br><input id="slotDate" type="date" class="min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600" /></label>
+            <label class="text-xs font-semibold text-slate-700">Od<br><input id="slotFrom" type="time" value="09:00" class="min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600" /></label>
+            <label class="text-xs font-semibold text-slate-700">Do<br><input id="slotTo" type="time" value="12:00" class="min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600" /></label>
+            <label class="text-xs font-semibold text-slate-700">Délka schůzky<br>
+              <select id="slotLen" class="min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"><option value="15">15 min</option><option value="30" selected>30 min</option><option value="45">45 min</option><option value="60">60 min</option></select>
+            </label>
+            <button type="button" onclick="addSlots()" class="lwk-blue-btn ripple-host min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold">+ Přidat termíny</button>
+          </div>
+          <div id="adminSlotsList" class="space-y-2"></div>
+        </div>
+
+        <div id="slotsList" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"><div class="text-sm text-slate-500">Načítám termíny…</div></div>
+      </div>
+    </section>
+
     <!-- CLEAN CONTACT SECTION -->
     <section id="kontakt" class="py-16 sm:py-24 bg-white reveal-on-scroll">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -708,6 +735,7 @@
       <div class="flex flex-wrap items-center gap-5">
         <a href="javascript:void(0)" data-scroll="#sluzby" class="hover:text-slate-900">Služby</a>
         <a href="javascript:void(0)" data-scroll="#reference" class="hover:text-slate-900">Reference</a>
+        <a href="javascript:void(0)" data-scroll="#rezervace" class="hover:text-slate-900">Rezervace</a>
         <a href="javascript:void(0)" data-scroll="#kontakt" class="hover:text-slate-900">Kontakt</a>
         <button type="button" onclick="openPrivacyModal()" class="hover:text-slate-900">GDPR</button>
         <button type="button" onclick="openAdminModal()" class="font-semibold text-slate-700 hover:text-blue-600">Admin</button>
@@ -734,22 +762,27 @@
     </div>
   </div>
 
-  <!-- ADMIN LOGIN MODAL -->
-  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overscroll-contain">
-    <div class="bg-white rounded-2xl border border-slate-200 max-w-sm w-full p-6 shadow-2xl">
+  <!-- BOOKING MODAL -->
+  <div id="bookingModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overscroll-contain">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full max-h-[90dvh] overflow-y-auto p-6 shadow-2xl">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-        <h3 class="font-display font-bold text-base text-slate-900">Admin přihlášení</h3>
-        <button type="button" onclick="closeModal('adminLoginModal')" class="min-w-[36px] min-h-[36px] rounded-xl border border-slate-200 text-slate-500">✕</button>
+        <h3 class="font-display font-bold text-base text-slate-900">Rezervace schůzky</h3>
+        <button type="button" onclick="closeModal('bookingModal')" class="min-w-[36px] min-h-[36px] rounded-xl border border-slate-200 text-slate-500">✕</button>
       </div>
-      <form id="adminLoginForm" class="mt-4 space-y-4">
-        <div>
-          <label for="adminPasswordInput" class="block text-xs font-semibold text-slate-700 mb-1">Heslo</label>
-          <input id="adminPasswordInput" type="password" required placeholder="••••••••" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
-        </div>
-        <div id="adminLoginError" class="hidden p-2.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-semibold"></div>
+      <p id="bookingWhen" class="mt-3 text-sm font-semibold text-blue-700"></p>
+      <form id="bookingForm" class="mt-4 space-y-3">
+        <input id="bookingName" type="text" required maxlength="100" placeholder="Jméno a příjmení" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        <input id="bookingEmail" type="email" required maxlength="150" placeholder="E-mail" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        <input id="bookingPhone" type="tel" maxlength="40" placeholder="Telefon (nepovinné)" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        <textarea id="bookingNote" rows="3" maxlength="500" placeholder="Téma schůzky (nepovinné)" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+        <label class="flex items-start gap-2 text-xs text-slate-600">
+          <input id="bookingConsent" type="checkbox" required class="mt-0.5" />
+          <span>Souhlasím se zpracováním osobních údajů pro účely domluvení schůzky (<button type="button" onclick="openPrivacyModal()" class="underline">GDPR</button>).</span>
+        </label>
+        <div id="bookingError" class="hidden p-2.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-semibold"></div>
         <div class="flex justify-end gap-2">
-          <button type="button" onclick="closeModal('adminLoginModal')" class="min-h-[40px] px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold">Zrušit</button>
-          <button type="submit" class="lwk-dark-btn min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold">Přihlásit</button>
+          <button type="button" onclick="closeModal('bookingModal')" class="min-h-[40px] px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold">Zrušit</button>
+          <button id="bookingSubmit" type="submit" class="lwk-blue-btn min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold">Rezervovat</button>
         </div>
       </form>
     </div>
@@ -1237,7 +1270,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(showcaseConfig)
         });
-        if (res.status === 401) {
+        if (res.status === 401 || res.status === 403) {
           isAdmin = false;
           updateAdminUI();
           throw new Error('Relace vypršela, přihlaste se znovu.');
@@ -1588,6 +1621,9 @@
       const showcaseToolbar = document.getElementById('showcaseAdminToolbar');
       const drawerOut = document.getElementById('mobileDrawerAdminOut');
       const drawerIn = document.getElementById('mobileDrawerAdminIn');
+      const resAdmin = document.getElementById('reservationAdmin');
+      if (resAdmin) resAdmin.classList.toggle('hidden', !isAdmin);
+      if (isAdmin) loadAdminSlots();
 
       if (isAdmin) {
         headerBtn.classList.add('hidden');
@@ -1724,7 +1760,7 @@
         return; // Saved locally in static hosting mode
       }
       if (!res.ok) {
-        if (res.status === 401) {
+        if (res.status === 401 || res.status === 403) {
           isAdmin = false;
           updateAdminUI();
           throw new Error('Relace vypršela, přihlaste se znovu.');
@@ -1776,7 +1812,7 @@
     function closeModal(id) {
       const el = document.getElementById(id);
       if (el) el.classList.add('hidden');
-      const anyOpen = ['detailModal', 'adminLoginModal', 'refEditorModal', 'showcaseHeaderModal', 'showcaseItemModal', 'privacyModal', 'mobileNavDrawer']
+      const anyOpen = ['detailModal', 'bookingModal', 'refEditorModal', 'showcaseHeaderModal', 'showcaseItemModal', 'privacyModal', 'mobileNavDrawer']
         .some(mid => !document.getElementById(mid)?.classList.contains('hidden'));
       if (!anyOpen) {
         document.body.style.overflow = '';
@@ -1809,10 +1845,8 @@
     }
 
     function openAdminModal() {
-      document.getElementById('adminLoginError').classList.add('hidden');
-      document.getElementById('adminPasswordInput').value = '';
-      openModal('adminLoginModal');
-      setTimeout(() => document.getElementById('adminPasswordInput').focus(), 100);
+      // Admin login = GitHub login handled by Azure Static Web Apps (no password in the page)
+      window.location.href = '/.auth/login/github?post_login_redirect_uri=' + encodeURIComponent('/');
     }
 
     function openPrivacyModal() {
@@ -1835,62 +1869,176 @@
       openModal('refEditorModal');
     }
 
-    // Admin Login Submit
-    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const errBox = document.getElementById('adminLoginError');
-      errBox.classList.add('hidden');
-      const password = document.getElementById('adminPasswordInput').value;
-
+    // ===== Auth (Azure Static Web Apps GitHub login) =====
+    async function initAuth() {
       try {
-        const res = await fetch('/api/login', {
+        const res = await fetch('/api/session', { cache: 'no-store' });
+        if (!res.ok) return;
+        isAdmin = !!(await res.json()).isAdmin;
+        if (isAdmin) updateAdminUI();
+      } catch (_) {}
+    }
+
+    function logoutAdmin() {
+      window.location.href = '/.auth/logout?post_logout_redirect_uri=' + encodeURIComponent('/');
+    }
+
+    // ===== Reservations =====
+    const TZ = 'Europe/Prague';
+    const fmtDayLong = new Intl.DateTimeFormat('cs-CZ', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const fmtDayKey = new Intl.DateTimeFormat('en-CA', { timeZone: TZ });
+    const fmtTimeCz = new Intl.DateTimeFormat('cs-CZ', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
+    let freeSlots = [];
+    let bookingSlot = null;
+
+    // Date + time typed by admin are interpreted as Prague time, whatever the browser time zone is
+    function pragueOffsetMs(utcMs) {
+      const p = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(utcMs));
+      const g = (t) => Number(p.find((x) => x.type === t).value);
+      return Date.UTC(g('year'), g('month') - 1, g('day'), g('hour'), g('minute'), g('second')) - Math.floor(utcMs / 1000) * 1000;
+    }
+    function pragueToUtcMs(dateStr, timeStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const [hh, mm] = timeStr.split(':').map(Number);
+      const guess = Date.UTC(y, m - 1, d, hh, mm);
+      let t = guess - pragueOffsetMs(guess);
+      const off2 = pragueOffsetMs(t);
+      return guess - off2;
+    }
+    const timeRange = (s) => `${fmtTimeCz.format(new Date(s.start))}–${fmtTimeCz.format(new Date(s.end))}`;
+
+    function groupByDay(list) {
+      const groups = new Map();
+      list.forEach((s) => {
+        const d = new Date(s.start), key = fmtDayKey.format(d);
+        if (!groups.has(key)) groups.set(key, { label: fmtDayLong.format(d), items: [] });
+        groups.get(key).items.push(s);
+      });
+      return [...groups.values()];
+    }
+
+    async function loadSlots() {
+      const box = document.getElementById('slotsList');
+      try {
+        const res = await fetch('/api/slots', { cache: 'no-store' });
+        if (!res.ok) throw new Error('x');
+        freeSlots = await res.json();
+      } catch (_) {
+        box.innerHTML = '<div class="text-sm text-slate-600 sm:col-span-2">Rezervace jsou momentálně nedostupné. Napište nám prosím na <a href="mailto:info@luweko.cz" class="font-semibold text-blue-600 hover:underline">info@luweko.cz</a>.</div>';
+        return;
+      }
+      if (!freeSlots.length) {
+        box.innerHTML = '<div class="text-sm text-slate-600 sm:col-span-2">Aktuálně nejsou vypsané žádné volné termíny. Ozvěte se nám přes <a href="javascript:void(0)" data-scroll="#kontakt" class="font-semibold text-blue-600 hover:underline">kontaktní formulář</a>.</div>';
+        return;
+      }
+      box.innerHTML = groupByDay(freeSlots).map((g) => `
+        <div class="p-4 rounded-2xl bg-white border border-slate-200/80">
+          <div class="text-sm font-bold text-slate-900 capitalize">${escapeHtml(g.label)}</div>
+          <div class="mt-3 flex flex-wrap gap-2">
+            ${g.items.map((s) => `<button type="button" onclick="openBooking('${escapeHtml(s.id)}')" class="ripple-host min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-600 hover:text-white text-slate-800 text-xs font-semibold">${escapeHtml(fmtTimeCz.format(new Date(s.start)))}</button>`).join('')}
+          </div>
+        </div>`).join('');
+    }
+
+    function openBooking(id) {
+      const s = freeSlots.find((x) => x.id === id);
+      if (!s) return;
+      bookingSlot = s;
+      document.getElementById('bookingWhen').textContent = `${fmtDayLong.format(new Date(s.start))}, ${timeRange(s)}`;
+      document.getElementById('bookingError').classList.add('hidden');
+      openModal('bookingModal');
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!bookingSlot) return;
+      const errBox = document.getElementById('bookingError');
+      const btn = document.getElementById('bookingSubmit');
+      errBox.classList.add('hidden');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/book', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ password })
+          body: JSON.stringify({
+            slotId: bookingSlot.id,
+            name: document.getElementById('bookingName').value.trim(),
+            email: document.getElementById('bookingEmail').value.trim(),
+            phone: document.getElementById('bookingPhone').value.trim(),
+            note: document.getElementById('bookingNote').value.trim(),
+            consent: document.getElementById('bookingConsent').checked
+          })
         });
-        if (res.status === 404 || res.status === 405) {
-          // Static hosting fallback (Azure Static Web Apps without Node.js API)
-          if (password === 'luweko2026' || password === 'admin') {
-            isAdmin = true;
-            closeModal('adminLoginModal');
-            updateAdminUI();
-            showToast('Přihlášeno v režimu statického webu (změny se ukládají v prohlížeči).');
-            return;
-          }
-          errBox.textContent = 'Nesprávné heslo (výchozí pro statický web: luweko2026).';
-          errBox.classList.remove('hidden');
-          return;
-        }
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          errBox.textContent = data.error || 'Nesprávné heslo.';
-          errBox.classList.remove('hidden');
-          return;
-        }
-        isAdmin = true;
-        closeModal('adminLoginModal');
-        updateAdminUI();
-        showToast('Úspěšně přihlášeno do administrace.');
-      } catch (err) {
-        if (password === 'luweko2026' || password === 'admin') {
-          isAdmin = true;
-          closeModal('adminLoginModal');
-          updateAdminUI();
-          showToast('Přihlášeno v lokálním režimu.');
-          return;
-        }
-        errBox.textContent = 'Server neodpovídá.';
+        if (res.status === 409) { closeModal('bookingModal'); showToast(data.error); }
+        else if (!res.ok) throw new Error(data.error || 'Rezervaci se nepodařilo uložit.');
+        else { closeModal('bookingModal'); e.target.reset(); showToast('Rezervace byla uložena. Děkujeme!'); }
+      } catch (ex) {
+        errBox.textContent = ex.message;
         errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
       }
+      loadSlots();
+      if (isAdmin) loadAdminSlots();
     });
 
-    async function logoutAdmin() {
+    // ----- admin part -----
+    async function adminApi(path, method, body) {
+      const res = await fetch(path, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401 || res.status === 403) { isAdmin = false; updateAdminUI(); throw new Error('Relace vypršela, přihlaste se znovu.'); }
+      if (!res.ok) throw new Error(data.error || 'Operace se nezdařila.');
+      return data;
+    }
+
+    async function loadAdminSlots() {
+      const box = document.getElementById('adminSlotsList');
+      if (!box || !isAdmin) return;
+      let slots;
+      try { slots = await adminApi('/api/admin/slots', 'GET'); } catch (_) { return; }
+      if (!slots.length) { box.innerHTML = '<div class="text-xs text-slate-600">Zatím žádné termíny.</div>'; return; }
+      box.innerHTML = groupByDay(slots).map((g) => `
+        <div class="text-xs font-bold text-amber-950 pt-2 capitalize">${escapeHtml(g.label)}</div>
+        ${g.items.map((s) => `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-white border border-slate-200">
+            <div class="min-w-0 text-xs sm:text-sm">
+              <div class="font-bold text-slate-900">${escapeHtml(timeRange(s))}
+                <span class="ml-1 px-2 py-0.5 rounded-lg text-[11px] ${s.status === 'booked' ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'}">${s.status === 'booked' ? 'rezervováno' : 'volné'}</span></div>
+              ${s.status === 'booked' ? `<div class="text-slate-600 break-words">${escapeHtml(s.clientName)} · <a class="text-blue-600 hover:underline" href="mailto:${escapeHtml(s.clientEmail)}">${escapeHtml(s.clientEmail)}</a>${s.clientPhone ? ' · ' + escapeHtml(s.clientPhone) : ''}${s.note ? '<br>' + escapeHtml(s.note) : ''}</div>` : ''}
+            </div>
+            <div class="flex gap-2 shrink-0">
+              ${s.status === 'booked' ? `<button type="button" onclick="adminCancelSlot('${escapeHtml(s.id)}')" class="min-h-[34px] px-3 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold">Zrušit rezervaci</button>` : ''}
+              <button type="button" onclick="adminDeleteSlot('${escapeHtml(s.id)}')" class="min-h-[34px] px-3 rounded-xl bg-rose-50 text-rose-700 text-xs font-semibold">Smazat</button>
+            </div>
+          </div>`).join('')}`).join('');
+    }
+
+    async function addSlots() {
+      const date = document.getElementById('slotDate').value;
+      const from = document.getElementById('slotFrom').value;
+      const to = document.getElementById('slotTo').value;
+      const len = Number(document.getElementById('slotLen').value) * 60000;
+      if (!date || !from || !to) return showToast('Vyplňte datum a časy.');
+      const start = pragueToUtcMs(date, from), end = pragueToUtcMs(date, to);
+      const slots = [];
+      for (let t = start; t + len <= end && slots.length < 100; t += len) slots.push({ start: new Date(t).toISOString(), end: new Date(t + len).toISOString() });
+      if (!slots.length) return showToast('Časový rozsah je příliš krátký.');
       try {
-        await fetch('/api/logout', { method: 'POST' });
-      } catch (_) {}
-      isAdmin = false;
-      updateAdminUI();
-      showToast('Byli jste odhlášeni.');
+        const r = await adminApi('/api/admin/slots', 'POST', { slots });
+        showToast(`Přidáno termínů: ${r.created}`);
+        loadAdminSlots(); loadSlots();
+      } catch (ex) { showToast(ex.message); }
+    }
+
+    async function adminDeleteSlot(id) {
+      if (!confirm('Smazat tento termín?')) return;
+      try { await adminApi('/api/admin/slots/' + id, 'DELETE'); loadAdminSlots(); loadSlots(); } catch (ex) { showToast(ex.message); }
+    }
+
+    async function adminCancelSlot(id) {
+      if (!confirm('Zrušit rezervaci a termín znovu uvolnit?')) return;
+      try { await adminApi('/api/admin/slots/' + id, 'POST'); loadAdminSlots(); loadSlots(); } catch (ex) { showToast(ex.message); }
     }
 
     // Save Reference Editor Submit
@@ -2059,7 +2207,7 @@
     document.querySelectorAll('.reveal-on-scroll').forEach((sec) => scrollObserver.observe(sec));
 
     // Close modals when clicking backdrop or pressing Escape
-    ['detailModal', 'adminLoginModal', 'refEditorModal', 'showcaseHeaderModal', 'showcaseItemModal', 'privacyModal', 'mobileNavDrawer'].forEach((id) => {
+    ['detailModal', 'bookingModal', 'refEditorModal', 'showcaseHeaderModal', 'showcaseItemModal', 'privacyModal', 'mobileNavDrawer'].forEach((id) => {
       const backdrop = document.getElementById(id);
       if (!backdrop) return;
       backdrop.addEventListener('click', (e) => {
@@ -2069,7 +2217,7 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        ['detailModal', 'adminLoginModal', 'refEditorModal', 'showcaseHeaderModal', 'showcaseItemModal', 'privacyModal', 'mobileNavDrawer'].forEach(closeModal);
+        ['detailModal', 'bookingModal', 'refEditorModal', 'showcaseHeaderModal', 'showcaseItemModal', 'privacyModal', 'mobileNavDrawer'].forEach(closeModal);
       }
     });
 
@@ -2077,6 +2225,8 @@
     playTerminalAnimation(0);
     loadShowcaseFromServer();
     loadReferencesFromServer();
+    initAuth();
+    loadSlots();
   </script>
 </body>
 </html>
