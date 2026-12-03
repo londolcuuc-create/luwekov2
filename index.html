@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>LUWEKO APPLICATIONS | Vývoj aplikací na míru</title>
-  <meta name="description" content="Rodinná softwarová společnost od roku 2002. Webové, mobilní a AR aplikace na míru. 100 % zdrojových kódů a odpověď do 3 hodin." />
+  <meta name="description" content="Rodinná softwarová společnost od roku 2002. Webové a mobilní aplikace na míru. 100 % zdrojových kódů a odpověď do 3 hodin." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -270,7 +270,7 @@
             </h1>
 
             <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-              Vyvíjíme webové portály, informační systémy, Android i AR aplikace. Po předání vlastníte <strong class="text-slate-900 font-semibold">100 % zdrojových kódů</strong>.
+              Vyvíjíme webové portály, informační systémy a Android aplikace. Po předání vlastníte <strong class="text-slate-900 font-semibold">100 % zdrojových kódů</strong>.
             </p>
 
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
@@ -303,7 +303,6 @@
                 <div class="flex items-center gap-1 shrink-0">
                   <button type="button" onclick="switchTerminalScenario(0)" class="term-tab min-h-[28px] px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-blue-600 text-white">Web</button>
                   <button type="button" onclick="switchTerminalScenario(1)" class="term-tab min-h-[28px] px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-slate-800 text-slate-300">Android</button>
-                  <button type="button" onclick="switchTerminalScenario(2)" class="term-tab min-h-[28px] px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-slate-800 text-slate-300">AR</button>
                 </div>
               </div>
               <div id="liveTerminalBody" class="p-4 sm:p-6 font-mono text-[11px] sm:text-[13px] leading-relaxed space-y-2 min-h-[210px] text-slate-200 break-words"></div>
@@ -383,8 +382,6 @@
           <div id="showcaseTabsContainer" class="grid grid-cols-1 xs:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto">
             <button type="button" onclick="selectShowcaseTab(0)" class="showcase-tab lwk-dark-btn ripple-host min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold">1. Webové portály</button>
             <button type="button" onclick="selectShowcaseTab(1)" class="showcase-tab ripple-host min-h-[42px] px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold">2. Mobilní Android</button>
-            <button type="button" onclick="selectShowcaseTab(2)" class="showcase-tab ripple-host min-h-[42px] px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold">3. Rozšířená realita</button>
-            <button type="button" onclick="selectShowcaseTab(3)" class="showcase-tab ripple-host min-h-[42px] px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold">4. Datové sklady</button>
           </div>
         </div>
 
@@ -429,21 +426,9 @@
           </div>
 
           <div class="rounded-2xl border border-slate-200/90 p-6 hover:border-blue-300 transition-colors">
-            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Rozšířená realita (AR)</h3>
-            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Vizualizace sítí, 3D katalogů a bodů zájmu přímo nad kamerou telefonu.</p>
-            <div class="mt-4 text-xs font-medium text-slate-400">AREL • QR AR • GPS</div>
-          </div>
-
-          <div class="rounded-2xl border border-slate-200/90 p-6 hover:border-blue-300 transition-colors">
             <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Informační systémy</h3>
             <p class="mt-2 text-sm text-slate-600 leading-relaxed">Zakázkové firemní systémy, schvalovací workflow a evidence zakázek.</p>
             <div class="mt-4 text-xs font-medium text-slate-400">.NET • MS SQL Server</div>
-          </div>
-
-          <div class="rounded-2xl border border-slate-200/90 p-6 hover:border-blue-300 transition-colors">
-            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Datové sklady (DWH)</h3>
-            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Automatické ETL přenosy dat a přehledné manažerské reportingové sestavy.</p>
-            <div class="mt-4 text-xs font-medium text-slate-400">MS SQL • SSIS • SSRS</div>
           </div>
 
           <div class="rounded-2xl border border-slate-200/90 p-6 hover:border-blue-300 transition-colors">
@@ -511,13 +496,10 @@
                   <div class="font-bold text-sm">Webová aplikace / Portál</div>
                 </button>
                 <button type="button" data-type="enterprise" data-weeks="8" data-price="190 000 Kč" class="calc-type-btn ripple-host text-left p-3.5 rounded-xl border border-slate-700 bg-slate-900/50 text-slate-200">
-                  <div class="font-bold text-sm">Podnikový IS / Datový sklad</div>
+                  <div class="font-bold text-sm">Podnikový informační systém</div>
                 </button>
                 <button type="button" data-type="mobile" data-weeks="6" data-price="140 000 Kč" class="calc-type-btn ripple-host text-left p-3.5 rounded-xl border border-slate-700 bg-slate-900/50 text-slate-200">
                   <div class="font-bold text-sm">Mobilní aplikace (Android)</div>
-                </button>
-                <button type="button" data-type="ar" data-weeks="7" data-price="165 000 Kč" class="calc-type-btn ripple-host text-left p-3.5 rounded-xl border border-slate-700 bg-slate-900/50 text-slate-200">
-                  <div class="font-bold text-sm">Rozšířená realita (AR)</div>
                 </button>
               </div>
             </div>
@@ -592,9 +574,8 @@
               Vše (<span id="countAll">14</span>)
             </button>
             <button type="button" data-filter="web" class="filter-pill ripple-host min-h-[38px] px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Web</button>
-            <button type="button" data-filter="enterprise" class="filter-pill ripple-host min-h-[38px] px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Enterprise &amp; DWH</button>
+            <button type="button" data-filter="enterprise" class="filter-pill ripple-host min-h-[38px] px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Enterprise IS</button>
             <button type="button" data-filter="mobile" class="filter-pill ripple-host min-h-[38px] px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Mobilní</button>
-            <button type="button" data-filter="ar" class="filter-pill ripple-host min-h-[38px] px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">AR realita</button>
           </div>
         </div>
 
@@ -803,9 +784,8 @@
                 <label for="contactTopic" class="block text-xs font-semibold text-slate-700 mb-1">Oblast</label>
                 <select id="contactTopic" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
                   <option value="Web aplikace & firemní portály">Web aplikace &amp; portály</option>
-                  <option value="Podnikový informační systém / DWH">Podnikový IS / Datový sklad</option>
+                  <option value="Podnikový informační systém">Podnikový informační systém</option>
                   <option value="Mobilní aplikace pro Android">Mobilní aplikace pro Android</option>
-                  <option value="Rozšířená realita (AR)">Rozšířená realita (AR)</option>
                   <option value="Systémová integrace / konzultace">Integrace / Konzultace</option>
                 </select>
               </div>
@@ -917,9 +897,8 @@
           <label class="block text-xs font-semibold text-slate-700 mb-1">Kategorie *</label>
           <select id="editRefCategory" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
             <option value="web">Web &amp; Portály</option>
-            <option value="enterprise">Enterprise IS &amp; DWH</option>
+            <option value="enterprise">Enterprise IS</option>
             <option value="mobile">Mobilní aplikace</option>
-            <option value="ar">AR realita</option>
           </select>
         </div>
         <div>
@@ -1126,17 +1105,6 @@
           { type: 'gold', text: '★ Předáno včetně podepsaného APK a všech zdrojových kódů' },
           { type: 'done', text: '✓ Připraveno pro terénní nasazení' }
         ]
-      },
-      {
-        tab: '~/luweko/ar-visualizer · arel-engine',
-        lines: [
-          { type: 'cmd', text: '❯ lwk build --module "Rozšířená realita (AR)"' },
-          { type: 'info', text: '● Kalibrace GPS, gyroskopu a kamerové vrstvy AREL...' },
-          { type: 'info', text: '● Načítání prostorových GIS bodů a 3D modelů' },
-          { type: 'ok', text: '✓ Přesnost zaměření v reálném prostoru ověřena' },
-          { type: 'gold', text: '★ Kompletní zdrojové kódy i dokumentace předány' },
-          { type: 'done', text: '✓ Aktivní v terénu' }
-        ]
       }
     ];
 
@@ -1236,46 +1204,6 @@
             { label: 'Fronta k odeslání', val: '0 položek', trend: 'Synchronizováno' },
             { label: 'Režim práce', val: 'Offline + Online', trend: 'Aktivní' },
             { label: 'Zabezpečení', val: 'AES-256 / TLS', trend: 'Ověřeno' }
-          ],
-          footerLeft: 'Vlastnictví zdrojových kódů po předání:',
-          footerRight: '100 % klient'
-        },
-        {
-          tabLabel: '3. Rozšířená realita',
-          badge: 'Rozšířená realita (AR)',
-          title: 'Propojení digitálních dat s reálným světem kolem vás',
-          desc: 'Praktická rozšířená realita — od vizualizace sítí v terénu až po interaktivní 3D katalogy přes QR kód.',
-          bullets: [
-            'Zobrazení technických tras a bodů zájmu nad obrazem kamery',
-            'Interaktivní 3D modely produktů v tištěných katalozích',
-            'Využití senzorů telefonu, GPS a frameworku AREL'
-          ],
-          mockupTitle: 'AR Vizualizace infrastruktury — GPS & Senzorová fúze',
-          mockupStatus: 'Online',
-          metrics: [
-            { label: 'Vykreslování', val: '60 FPS', trend: 'Plynulé' },
-            { label: 'Senzory', val: 'GPS + Gyro + AR', trend: 'Kalibrováno' },
-            { label: 'Platforma', val: 'Android / AREL', trend: 'Nativní' }
-          ],
-          footerLeft: 'Vlastnictví zdrojových kódů po předání:',
-          footerRight: '100 % klient'
-        },
-        {
-          tabLabel: '4. Datové sklady',
-          badge: 'Datové sklady & BI reporting',
-          title: 'Z roztříštěných dat uděláme jasné podklady pro rozhodování',
-          desc: 'Datové sklady (DWH) a automatické ETL přenosy nad MS SQL Serverem pro přesný manažerský reporting.',
-          bullets: [
-            'Automatické stahování a čištění dat z více zdrojových systémů',
-            'Manažerské přehledy, regulatorní výkazy a kontrola čerpání',
-            'Vysoký výkon i nad miliony záznamů'
-          ],
-          mockupTitle: 'Enterprise DWH & Manažerský Reporting',
-          mockupStatus: 'Online',
-          metrics: [
-            { label: 'Zpracované záznamy', val: '12,4 mil.', trend: 'Denní ETL' },
-            { label: 'Chybovost přenosu', val: '0,00 %', trend: 'Kontrolováno' },
-            { label: 'Technologie', val: 'MS SQL / SSIS', trend: 'Standard' }
           ],
           footerLeft: 'Vlastnictví zdrojových kódů po předání:',
           footerRight: '100 % klient'
@@ -1387,7 +1315,7 @@
         if (res.ok) {
           const data = await res.json();
           if (data && Array.isArray(data.items) && data.items.length > 0) {
-            showcaseConfig = data;
+            showcaseConfig = { ...data, items: data.items.filter((i) => !isRemovedShowcase(i)) };
             renderShowcaseHeader();
             selectShowcaseTab(0);
             return;
@@ -1400,7 +1328,7 @@
         if (cached) {
           const parsed = JSON.parse(cached);
           if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
-            showcaseConfig = parsed;
+            showcaseConfig = { ...parsed, items: parsed.items.filter((i) => !isRemovedShowcase(i)) };
           }
         }
       } catch (_) {}
@@ -1665,28 +1593,10 @@
         tech: [".NET", "ASP.NET MVC4", "Android", "Web Services"]
       },
       {
-        title: "VIS – Datový sklad & Reporting (Hönigsberg & Düvel Datentechnik)",
-        category: "enterprise",
-        description: "Dolování dat z několika databází obráběcích strojů a sestavování datového skladu pomocí MS SQL Server Integration Services s reportingovým portálem v ASP.NET MVC4.",
-        tech: ["MS SQL Server", "SSIS", "ASP.NET MVC4", "DWH"]
-      },
-      {
         title: "OSA – Mobilní skladové hospodářství (A-Technology)",
         category: "mobile",
         description: "Mobilní klient Android a webové služby pro řízení skladového hospodářství firmy zaměřené na podlahová topení, klimatizace a tepelná čerpadla včetně odpojeného (offline) režimu.",
         tech: ["Android", "Web Services", "Offline režim"]
-      },
-      {
-        title: "Středověká odysea (Rozšířená realita)",
-        category: "ar",
-        description: "Mobilní aplikace pro platformu Android využívající rozšířenou realitu (AR) a speciální skriptovací jazyk AREL, nabízená společností Keepline, s.r.o.",
-        tech: ["Android", "AREL", "Rozšířená realita"]
-      },
-      {
-        title: "Nábytkář – Ukázkové AR demo",
-        category: "ar",
-        description: "Mobilní aplikace rozšířené reality pro Android. Po namíření kamery přístroje na tištěný QR kód zobrazí 3D model nábytku přímo v reálném prostoru.",
-        tech: ["Android", "AREL", "QR AR", "3D vizualizace"]
       },
       {
         title: "Portál Hledám menu & Android klient",
@@ -1748,11 +1658,13 @@
     let currentFilter = 'all';
     let isAdmin = false;
 
+    // Content removed from the site; also drops it from older saved/cached data
+    const isRemovedRef = (r) => r && (r.category === 'ar' || /datov\w* sklad|DWH/i.test(r.title || ''));
+    const isRemovedShowcase = (i) => i && /Rozšířená realita|Datové sklady/i.test((i.tabLabel || '') + (i.badge || ''));
     const categoryLabels = {
       web: 'Web & Portály',
-      enterprise: 'Enterprise IS & DWH',
-      mobile: 'Mobilní aplikace',
-      ar: 'AR realita'
+      enterprise: 'Enterprise IS',
+      mobile: 'Mobilní aplikace'
     };
 
     function showToast(message) {
@@ -1884,14 +1796,14 @@
         if (!res.ok) throw new Error('API nedostupné');
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) {
-          references = data;
+          references = data.filter((r) => !isRemovedRef(r));
         } else {
           references = [...defaultReferences];
         }
       } catch (err) {
         try {
           const cachedRefs = localStorage.getItem('lwk_references_v2');
-          references = cachedRefs ? JSON.parse(cachedRefs) : [...defaultReferences];
+          references = (cachedRefs ? JSON.parse(cachedRefs) : [...defaultReferences]).filter((r) => !isRemovedRef(r));
         } catch (_) {
           references = [...defaultReferences];
         }
