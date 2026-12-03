@@ -1,7 +1,7 @@
 const { app } = require("@azure/functions");
 const { table, isAdmin, err } = require("../lib");
 
-const CATS = ["web", "enterprise", "mobile", "ar"];
+const CATS = ["web", "enterprise", "mobile"];
 const str = (v, n) => String(v ?? "").slice(0, n);
 
 async function read(key, fallback) {
