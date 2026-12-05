@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LUWEKO — Vývoj webových a mobilních aplikací na míru</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%230a1647'/%3E%3Cstop offset='1' stop-color='%231d3394'/%3E%3C/linearGradient%3E%3CclipPath id='c'%3E%3Crect width='92' height='64' rx='15'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='92' height='64' fill='url(%23g)'/%3E%3Cpath d='M54 0H92V26Z' fill='%23e8ec1a'/%3E%3C/g%3E%3Cg fill='none' stroke='%23fff' stroke-width='5' stroke-miterlimit='3'%3E%3Cpath d='M15 24V47H27'/%3E%3Cpath d='M34 24L40 47L47 31L54 47L60 24'/%3E%3Cpath d='M69 24V47M80 24L70 36M73 32L81 47'/%3E%3C/g%3E%3C/svg%3E" />
   <meta name="description" content="Navrhujeme a vyvíjíme webové portály, mobilní aplikace a firemní software na zakázku již od roku 2002." />
 
   <!-- Google Fonts: Plus Jakarta Sans & Inter with clean system fallbacks -->
@@ -89,11 +90,38 @@
       left: 0;
       right: 0;
       z-index: 50;
-      background-color: var(--bg-surface);
-      border-bottom: 1px solid var(--border-hairline);
-      box-shadow: var(--shadow-sm);
+      background: transparent;
+      border: none;
+      box-shadow: none;
       transition: transform 0.3s ease;
       will-change: transform;
+    }
+
+    /* Fading glass layer: solid-ish at the top, dissolves into the page below */
+    .site-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: -28px;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(to bottom,
+        rgba(255, 255, 255, 0.94) 0%,
+        rgba(255, 255, 255, 0.82) 45%,
+        rgba(255, 255, 255, 0.4) 78%,
+        rgba(255, 255, 255, 0) 100%);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+    }
+
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .site-header::before {
+        background: linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(255,255,255,0.9) 55%, rgba(255,255,255,0) 100%);
+      }
     }
 
     .site-header.is-hidden {
@@ -128,55 +156,10 @@
       flex-shrink: 0;
     }
 
-    .lw-logo {
-      --lw-size: 38px;
-      position: relative;
-      display: block;
-      flex-shrink: 0;
-      height: var(--lw-size);
-      width: calc(var(--lw-size) * 1.17);
-      box-sizing: border-box;
-      border-radius: calc(var(--lw-size) * 0.14);
-      background-color: #0a0a0a;
-      background-image:
-        radial-gradient(circle at 50% 100%, transparent 0 38%, #2c2c2c 39% 43%, transparent 44% 53%, #2c2c2c 54% 58%, transparent 59% 68%, #2c2c2c 69% 73%, transparent 74%),
-        radial-gradient(circle at 50% 100%, transparent 0 38%, #2c2c2c 39% 43%, transparent 44% 53%, #2c2c2c 54% 58%, transparent 59% 68%, #2c2c2c 69% 73%, transparent 74%);
-      background-size: calc(var(--lw-size) * 0.3) calc(var(--lw-size) * 0.15);
-      background-position: 0 0, calc(var(--lw-size) * 0.15) calc(var(--lw-size) * 0.075);
-      overflow: hidden;
-      user-select: none;
-    }
-    .lw-logo::before {
-      content: "";
-      position: absolute;
-      inset: calc(var(--lw-size) * 0.04);
-      border: calc(var(--lw-size) * 0.045) solid #eab308;
-      border-radius: calc(var(--lw-size) * 0.11);
-      pointer-events: none;
-    }
-    .lw-logo span {
-      position: absolute;
-      font-family: Arial, Helvetica, sans-serif;
-      font-weight: 700;
-      line-height: 1;
-    }
-    .lw-logo .lw-l, .lw-logo .lw-k {
-      color: #ffffff;
-      font-size: calc(var(--lw-size) * 0.56);
-      bottom: calc(var(--lw-size) * 0.17);
-    }
-    .lw-logo .lw-l { left: calc(var(--lw-size) * 0.14); }
-    .lw-logo .lw-k { left: calc(var(--lw-size) * 0.7); }
-    .lw-logo .lw-w {
-      color: #eab308;
-      font-style: italic;
-      font-size: calc(var(--lw-size) * 0.5);
-      left: calc(var(--lw-size) * 0.4);
-      top: calc(var(--lw-size) * 0.16);
-      letter-spacing: -0.04em;
-    }
-    .header-logo-svg { --lw-size: 38px; }
-    .footer-logo-svg { --lw-size: 32px; }
+    .lw-logo { display: block; width: auto; flex-shrink: 0; transition: transform 0.25s ease; }
+    .logo-link:hover .lw-logo { transform: translateY(-1px); }
+    .header-logo-svg { height: 34px; }
+    .footer-logo-svg { height: 30px; }
 
     .header-tagline {
       padding-left: 16px;
@@ -206,7 +189,7 @@
     }
 
     .desktop-nav a:hover {
-      background-color: var(--bg-page);
+      background-color: rgba(15, 23, 42, 0.05);
       color: var(--ink-primary);
     }
 
@@ -219,7 +202,7 @@
       padding: 0;
       border: 1px solid var(--border-hairline);
       border-radius: 10px;
-      background-color: var(--bg-surface);
+      background-color: rgba(255, 255, 255, 0.5);
       color: var(--ink-primary);
       flex-shrink: 0;
       transition: background-color 0.18s ease, border-color 0.18s ease;
@@ -233,8 +216,8 @@
     /* Mobile Drawer */
     .mobile-drawer {
       display: none;
-      background-color: var(--bg-surface);
-      border-bottom: 1px solid var(--border-hairline);
+      background-color: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid rgba(226, 232, 240, 0.7);
       box-shadow: var(--shadow-md);
       padding: 12px 20px 20px;
     }
@@ -260,7 +243,7 @@
     }
 
     .mobile-drawer-nav a:hover {
-      background-color: var(--bg-page);
+      background-color: rgba(15, 23, 42, 0.05);
       color: var(--accent-ink);
     }
 
@@ -291,6 +274,71 @@
     }
 
 
+
+
+    /* Hero: copy + placeholder pictures (swap the inline SVGs for <img> later) */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      align-items: start;
+    }
+    /* Mobile: heading, subtitle, then the picture right away, buttons last */
+    .hero-copy { display: contents; }
+    .hero-copy .hero-title { order: 1; }
+    .hero-copy .hero-subtitle { order: 2; margin-bottom: 22px; }
+    .hero-visual { order: 3; margin-bottom: 30px; }
+    .hero-copy .hero-actions { order: 4; }
+    @media (min-width: 900px) {
+      .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 32px; align-items: center; }
+      .hero-copy { display: block; min-width: 0; }
+      .hero-copy .hero-subtitle { margin-bottom: 32px; }
+      .hero-visual { order: 0; margin-bottom: 0; align-self: start; margin-top: -64px; }
+    }
+
+    .hero-visual {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+      aspect-ratio: 1 / 0.86;
+    }
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: 4% 0 0 8%;
+      border-radius: 28px;
+      background: linear-gradient(140deg, rgba(234, 179, 8, 0.22) 0%, rgba(20, 35, 107, 0.07) 100%);
+      transform: skewX(-6deg);
+    }
+    .visual-web {
+      position: absolute;
+      left: 0;
+      top: 6%;
+      width: 82%;
+    }
+    .visual-app {
+      position: absolute;
+      right: 1%;
+      bottom: 0;
+      width: 29%;
+    }
+    .hero-visual svg,
+    .hero-visual img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 18px 28px rgba(15, 23, 42, 0.18));
+    }
+    .m-navy { fill: #14236b; }
+    .m-ink { fill: #0f1d5c; }
+    .m-accent { fill: var(--accent); }
+    .m-white { fill: #ffffff; }
+    .m-soft { fill: #f1f5f9; }
+    .m-mute { fill: #cbd5e1; }
+    .m-line { stroke: #d5dde8; stroke-width: 1.2; }
+    .m-accent-stroke { stroke: var(--accent); fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 
     .hero-title {
       font-family: var(--font-display);
@@ -1031,8 +1079,41 @@
     <div class="header-inner">
       <div class="brand-cluster">
         <a href="#" class="logo-link" aria-label="LUWEKO — Úvod">
-          <!-- Luweko logo (CSS) -->
-          <div class="lw-logo header-logo-svg" role="img" aria-label="LUWEKO"><span class="lw-l">L</span><span class="lw-w">W</span><span class="lw-k">K</span></div>
+          <!-- Luweko logo (SVG) -->
+          <svg class="lw-logo header-logo-svg" viewBox="0 0 340 64" role="img" aria-label="LUWEKO" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lwgH" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#0a1647"/>
+                <stop offset="1" stop-color="#1d3394"/>
+              </linearGradient>
+              <clipPath id="lwgHc"><rect width="92" height="64" rx="15"/></clipPath>
+            </defs>
+            <!-- badge with LWK -->
+            <g clip-path="url(#lwgHc)">
+              <rect width="92" height="64" fill="url(#lwgH)"/>
+              <path d="M54 0H92V26Z" fill="#e8ec1a"/>
+            </g>
+            <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="miter" stroke-miterlimit="3">
+              <path d="M15 24V47H27"/>
+              <path d="M34 24L40 47L47 31L54 47L60 24"/>
+              <path d="M69 24V47M80 24L70 36M73 32L81 47"/>
+            </g>
+            <!-- wordmark -->
+            <g transform="translate(-10 0)">
+              <g fill="none" stroke="#0f1d5c" stroke-width="6" stroke-miterlimit="2">
+                <path d="M121 14V47H140"/>
+                <path d="M151 14V36A11 11 0 0 0 173 36V14"/>
+                <path d="M186 14L197 47L210 22L223 47L234 14"/>
+                <path d="M281 14V50M302 14L282 33M288 29L303 50"/>
+                <circle cx="332" cy="32" r="15"/>
+              </g>
+              <g fill="#0f1d5c">
+                <rect x="246" y="14" width="22" height="6"/>
+                <rect x="246" y="29" width="22" height="6"/>
+                <rect x="246" y="44" width="22" height="6"/>
+              </g>
+            </g>
+          </svg>
         </a>
 
         <!-- Desktop-only concise tagline (hidden on mobile < 768px) -->
@@ -1085,8 +1166,9 @@
     <!-- =================================================================== -->
     <section class="hero-section">
       <div class="container">
-
-        <h1 class="hero-title">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title">
           Vývoj webových a <span class="hero-title-accent">mobilních aplikací</span> <span class="hero-title-accent hero-title-accent-yellow">na míru</span>
         </h1>
 
@@ -1105,6 +1187,58 @@
           <a href="#kontakt" class="btn-secondary">
             Kontaktovat nás
           </a>
+        </div>
+          </div>
+
+          <!-- PLACEHOLDER PICTURES: replace each <svg> with <img src="..." alt="..."> when real images are ready -->
+          <div class="hero-visual" aria-label="Ukázka webové a mobilní aplikace">
+            <figure class="visual-web" style="margin:0">
+            <svg viewBox="0 0 420 300" role="img" aria-label="Náhled webové aplikace" xmlns="http://www.w3.org/2000/svg">
+              <rect width="420" height="300" rx="14" class="m-white m-line"/>
+              <path d="M0 14a14 14 0 0 1 14-14h392a14 14 0 0 1 14 14v20H0Z" class="m-soft"/>
+              <circle cx="18" cy="17" r="4" class="m-mute"/><circle cx="32" cy="17" r="4" class="m-mute"/><circle cx="46" cy="17" r="4" class="m-mute"/>
+              <rect x="70" y="9" width="210" height="16" rx="8" class="m-white"/>
+              <rect x="20" y="48" width="20" height="20" rx="5" class="m-navy"/>
+              <rect x="300" y="55" width="26" height="6" rx="3" class="m-mute"/><rect x="334" y="55" width="26" height="6" rx="3" class="m-mute"/><rect x="368" y="55" width="26" height="6" rx="3" class="m-mute"/>
+              <rect x="20" y="84" width="380" height="102" rx="12" class="m-navy"/>
+              <rect x="40" y="104" width="150" height="12" rx="6" class="m-white"/>
+              <rect x="40" y="124" width="108" height="12" rx="6" class="m-white" opacity=".7"/>
+              <rect x="40" y="150" width="74" height="22" rx="11" class="m-accent"/>
+              <polyline points="282,112 266,128 282,144" class="m-accent-stroke"/>
+              <line x1="316" y1="108" x2="302" y2="148" class="m-accent-stroke"/>
+              <polyline points="334,112 350,128 334,144" class="m-accent-stroke"/>
+              <rect x="20" y="202" width="120" height="82" rx="10" class="m-soft m-line"/>
+              <rect x="150" y="202" width="120" height="82" rx="10" class="m-soft m-line"/>
+              <rect x="280" y="202" width="120" height="82" rx="10" class="m-soft m-line"/>
+              <rect x="34" y="216" width="24" height="24" rx="7" class="m-accent"/>
+              <rect x="164" y="216" width="24" height="24" rx="7" class="m-navy"/>
+              <rect x="294" y="216" width="24" height="24" rx="7" class="m-navy"/>
+              <rect x="34" y="252" width="76" height="7" rx="3.5" class="m-mute"/><rect x="34" y="266" width="52" height="7" rx="3.5" class="m-mute"/>
+              <rect x="164" y="252" width="76" height="7" rx="3.5" class="m-mute"/><rect x="164" y="266" width="52" height="7" rx="3.5" class="m-mute"/>
+              <rect x="294" y="252" width="76" height="7" rx="3.5" class="m-mute"/><rect x="294" y="266" width="52" height="7" rx="3.5" class="m-mute"/>
+            </svg>
+            </figure>
+            <figure class="visual-app" style="margin:0">
+            <svg viewBox="0 0 130 260" role="img" aria-label="Náhled mobilní aplikace" xmlns="http://www.w3.org/2000/svg">
+              <rect width="130" height="260" rx="23" class="m-ink"/>
+              <rect x="6" y="6" width="118" height="248" rx="17" class="m-white"/>
+              <rect x="47" y="12" width="36" height="8" rx="4" class="m-ink"/>
+              <rect x="16" y="32" width="98" height="52" rx="12" class="m-navy"/>
+              <rect x="26" y="44" width="52" height="8" rx="4" class="m-white"/>
+              <rect x="26" y="58" width="34" height="8" rx="4" class="m-accent"/>
+              <rect x="16" y="96" width="98" height="36" rx="10" class="m-soft"/>
+              <circle cx="33" cy="114" r="9" class="m-accent"/>
+              <rect x="49" y="108" width="52" height="6" rx="3" class="m-mute"/><rect x="49" y="119" width="34" height="6" rx="3" class="m-mute"/>
+              <rect x="16" y="140" width="98" height="36" rx="10" class="m-soft"/>
+              <circle cx="33" cy="158" r="9" class="m-navy"/>
+              <rect x="49" y="152" width="52" height="6" rx="3" class="m-mute"/><rect x="49" y="163" width="34" height="6" rx="3" class="m-mute"/>
+              <rect x="20" y="198" width="12" height="16" rx="3" class="m-mute"/><rect x="40" y="188" width="12" height="26" rx="3" class="m-mute"/>
+              <rect x="60" y="180" width="12" height="34" rx="3" class="m-accent"/><rect x="80" y="192" width="12" height="22" rx="3" class="m-mute"/><rect x="100" y="184" width="12" height="30" rx="3" class="m-mute"/>
+              <path d="M6 224H124V237a17 17 0 0 1-17 17H23a17 17 0 0 1-17-17Z" class="m-soft"/>
+              <circle cx="35" cy="239" r="5" class="m-accent"/><circle cx="65" cy="239" r="5" class="m-mute"/><circle cx="95" cy="239" r="5" class="m-mute"/>
+            </svg>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -1322,8 +1456,41 @@
     <div class="footer-inner">
       <div class="footer-brand-copy">
         <a href="#" class="logo-link" aria-label="LUWEKO — Nahoru">
-          <!-- Luweko logo (CSS) -->
-          <div class="lw-logo footer-logo-svg" role="img" aria-label="LUWEKO"><span class="lw-l">L</span><span class="lw-w">W</span><span class="lw-k">K</span></div>
+          <!-- Luweko logo (SVG) -->
+          <svg class="lw-logo footer-logo-svg" viewBox="0 0 340 64" role="img" aria-label="LUWEKO" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lwgF" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#0a1647"/>
+                <stop offset="1" stop-color="#1d3394"/>
+              </linearGradient>
+              <clipPath id="lwgFc"><rect width="92" height="64" rx="15"/></clipPath>
+            </defs>
+            <!-- badge with LWK -->
+            <g clip-path="url(#lwgFc)">
+              <rect width="92" height="64" fill="url(#lwgF)"/>
+              <path d="M54 0H92V26Z" fill="#e8ec1a"/>
+            </g>
+            <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="miter" stroke-miterlimit="3">
+              <path d="M15 24V47H27"/>
+              <path d="M34 24L40 47L47 31L54 47L60 24"/>
+              <path d="M69 24V47M80 24L70 36M73 32L81 47"/>
+            </g>
+            <!-- wordmark -->
+            <g transform="translate(-10 0)">
+              <g fill="none" stroke="#0f1d5c" stroke-width="6" stroke-miterlimit="2">
+                <path d="M121 14V47H140"/>
+                <path d="M151 14V36A11 11 0 0 0 173 36V14"/>
+                <path d="M186 14L197 47L210 22L223 47L234 14"/>
+                <path d="M281 14V50M302 14L282 33M288 29L303 50"/>
+                <circle cx="332" cy="32" r="15"/>
+              </g>
+              <g fill="#0f1d5c">
+                <rect x="246" y="14" width="22" height="6"/>
+                <rect x="246" y="29" width="22" height="6"/>
+                <rect x="246" y="44" width="22" height="6"/>
+              </g>
+            </g>
+          </svg>
         </a>
 
         <span class="footer-sep">|</span>
