@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LUWEKO — Vývoj webových a mobilních aplikací na míru</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%230a1647'/%3E%3Cstop offset='1' stop-color='%231d3394'/%3E%3C/linearGradient%3E%3CclipPath id='c'%3E%3Crect width='92' height='64' rx='15'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='92' height='64' fill='url(%23g)'/%3E%3Cpath d='M54 0H92V26Z' fill='%23e8ec1a'/%3E%3C/g%3E%3Cg fill='none' stroke='%23fff' stroke-width='5' stroke-miterlimit='3'%3E%3Cpath d='M15 24V47H27'/%3E%3Cpath d='M34 24L40 47L47 31L54 47L60 24'/%3E%3Cpath d='M69 24V47M80 24L70 36M73 32L81 47'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M0 0H18V46H64V64H0Z' fill='%230f1d5c'/%3E%3Cpath d='M26 0L64 38H26Z' fill='%23e8ec1a'/%3E%3C/svg%3E" />
   <meta name="description" content="Navrhujeme a vyvíjíme webové portály, mobilní aplikace a firemní software na zakázku již od roku 2002." />
 
   <!-- Google Fonts: Plus Jakarta Sans & Inter with clean system fallbacks -->
@@ -124,13 +124,45 @@
       }
     }
 
-    .site-header.is-hidden {
-      transform: translateY(-100%);
+    /* Scrolled: everything fades out except a floating burger button */
+    .site-header::before,
+    .site-header .brand-cluster,
+    .site-header .desktop-nav {
+      transition: opacity 0.25s ease, visibility 0.25s ease;
     }
 
-    .site-header.is-visible {
-      transform: translateY(0);
+    .site-header.is-compact { pointer-events: none; }
+
+    .site-header.is-compact::before,
+    .site-header.is-compact .brand-cluster,
+    .site-header.is-compact .desktop-nav {
+      opacity: 0;
+      visibility: hidden;
     }
+
+    .site-header.is-compact .hamburger-btn {
+      display: inline-flex;
+      pointer-events: auto;
+      background-color: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+      animation: burger-in 0.25s ease;
+    }
+
+    .site-header.is-compact .mobile-drawer.is-open {
+      display: block !important;
+      pointer-events: auto;
+      position: absolute;
+      top: 66px;
+      right: max(20px, calc((100vw - 1120px) / 2 + 20px));
+      width: min(260px, calc(100vw - 40px));
+      padding: 8px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16);
+    }
+
+    @keyframes burger-in { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
 
     .header-inner {
       max-width: 1120px;
@@ -331,6 +363,41 @@
       height: auto;
       filter: drop-shadow(0 18px 28px rgba(15, 23, 42, 0.18));
     }
+    .m-code { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 11px; }
+    .visual-chip {
+      position: absolute;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.18);
+      animation: chip-float 5s ease-in-out infinite;
+    }
+    .visual-chip--code {
+      top: 0;
+      right: 4%;
+      padding: 10px 14px;
+      background: #e8ec1a;
+      color: #0f1d5c;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 1.05rem;
+      transform: rotate(6deg);
+    }
+    .visual-chip--deploy {
+      left: 2%;
+      bottom: 6%;
+      padding: 9px 14px;
+      background: #ffffff;
+      color: #0f1d5c;
+      font-size: 0.78rem;
+      border: 1px solid #d5dde8;
+      animation-delay: -2.5s;
+    }
+    .visual-chip-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2); }
+    @keyframes chip-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+    @media (prefers-reduced-motion: reduce) { .visual-chip { animation: none; } }
     .m-navy { fill: #14236b; }
     .m-ink { fill: #0f1d5c; }
     .m-accent { fill: var(--accent); }
@@ -689,6 +756,33 @@
       justify-content: space-between;
       gap: 20px;
       box-shadow: var(--shadow-sm);
+    }
+
+    .contact-card--single {
+      max-width: 640px;
+      gap: 0;
+      padding: 8px 24px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 0;
+    }
+
+    .contact-row + .contact-row { border-top: 1px solid var(--border-hairline); }
+    .contact-row .contact-icon-wrap { margin-bottom: 0; flex-shrink: 0; }
+    .contact-row .contact-value { line-height: 1.3; }
+
+    .contact-row-main {
+      flex: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
     }
 
     .contact-icon-wrap {
@@ -1075,31 +1169,23 @@
   <!-- ===================================================================== -->
   <!-- 2. AUTO-HIDING RESPONSIVE TOP BAR                                     -->
   <!-- ===================================================================== -->
-  <header id="site-header" class="site-header is-visible">
+  <header id="site-header" class="site-header">
     <div class="header-inner">
       <div class="brand-cluster">
         <a href="#" class="logo-link" aria-label="LUWEKO — Úvod">
           <!-- Luweko logo (SVG) -->
-          <svg class="lw-logo header-logo-svg" viewBox="0 0 340 64" role="img" aria-label="LUWEKO" xmlns="http://www.w3.org/2000/svg">
+          <svg class="lw-logo header-logo-svg" viewBox="0 0 312 64" role="img" aria-label="LUWEKO" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="lwgH" x1="0" y1="1" x2="1" y2="0">
                 <stop offset="0" stop-color="#0a1647"/>
                 <stop offset="1" stop-color="#1d3394"/>
               </linearGradient>
-              <clipPath id="lwgHc"><rect width="92" height="64" rx="15"/></clipPath>
             </defs>
-            <!-- badge with LWK -->
-            <g clip-path="url(#lwgHc)">
-              <rect width="92" height="64" fill="url(#lwgH)"/>
-              <path d="M54 0H92V26Z" fill="#e8ec1a"/>
-            </g>
-            <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="miter" stroke-miterlimit="3">
-              <path d="M15 24V47H27"/>
-              <path d="M34 24L40 47L47 31L54 47L60 24"/>
-              <path d="M69 24V47M80 24L70 36M73 32L81 47"/>
-            </g>
+            <!-- geometric L mark -->
+            <path d="M0 0H18V46H64V64H0Z" fill="url(#lwgH)"/>
+            <path d="M26 0L64 38H26Z" fill="#e8ec1a"/>
             <!-- wordmark -->
-            <g transform="translate(-10 0)">
+            <g transform="translate(-39 0)">
               <g fill="none" stroke="#0f1d5c" stroke-width="6" stroke-miterlimit="2">
                 <path d="M121 14V47H140"/>
                 <path d="M151 14V36A11 11 0 0 0 173 36V14"/>
@@ -1128,7 +1214,7 @@
         <a href="#kontakt">Kontakt</a>
       </nav>
 
-      <!-- Mobile hamburger button (visible ONLY on mobile < 768px) -->
+      <!-- Hamburger: always on mobile; on all sizes once scrolled (only element that stays) -->
       <button
         type="button"
         id="hamburger-btn"
@@ -1191,31 +1277,55 @@
           </div>
 
           <!-- PLACEHOLDER PICTURES: replace each <svg> with <img src="..." alt="..."> when real images are ready -->
-          <div class="hero-visual" aria-label="Ukázka webové a mobilní aplikace">
+          <div class="hero-visual" aria-label="Ukázka vývoje webové a mobilní aplikace">
             <figure class="visual-web" style="margin:0">
-            <svg viewBox="0 0 420 300" role="img" aria-label="Náhled webové aplikace" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 420 300" role="img" aria-label="Editor kódu s náhledem webové aplikace" xmlns="http://www.w3.org/2000/svg">
               <rect width="420" height="300" rx="14" class="m-white m-line"/>
-              <path d="M0 14a14 14 0 0 1 14-14h392a14 14 0 0 1 14 14v20H0Z" class="m-soft"/>
-              <circle cx="18" cy="17" r="4" class="m-mute"/><circle cx="32" cy="17" r="4" class="m-mute"/><circle cx="46" cy="17" r="4" class="m-mute"/>
-              <rect x="70" y="9" width="210" height="16" rx="8" class="m-white"/>
-              <rect x="20" y="48" width="20" height="20" rx="5" class="m-navy"/>
-              <rect x="300" y="55" width="26" height="6" rx="3" class="m-mute"/><rect x="334" y="55" width="26" height="6" rx="3" class="m-mute"/><rect x="368" y="55" width="26" height="6" rx="3" class="m-mute"/>
-              <rect x="20" y="84" width="380" height="102" rx="12" class="m-navy"/>
-              <rect x="40" y="104" width="150" height="12" rx="6" class="m-white"/>
-              <rect x="40" y="124" width="108" height="12" rx="6" class="m-white" opacity=".7"/>
-              <rect x="40" y="150" width="74" height="22" rx="11" class="m-accent"/>
-              <polyline points="282,112 266,128 282,144" class="m-accent-stroke"/>
-              <line x1="316" y1="108" x2="302" y2="148" class="m-accent-stroke"/>
-              <polyline points="334,112 350,128 334,144" class="m-accent-stroke"/>
-              <rect x="20" y="202" width="120" height="82" rx="10" class="m-soft m-line"/>
-              <rect x="150" y="202" width="120" height="82" rx="10" class="m-soft m-line"/>
-              <rect x="280" y="202" width="120" height="82" rx="10" class="m-soft m-line"/>
-              <rect x="34" y="216" width="24" height="24" rx="7" class="m-accent"/>
-              <rect x="164" y="216" width="24" height="24" rx="7" class="m-navy"/>
-              <rect x="294" y="216" width="24" height="24" rx="7" class="m-navy"/>
-              <rect x="34" y="252" width="76" height="7" rx="3.5" class="m-mute"/><rect x="34" y="266" width="52" height="7" rx="3.5" class="m-mute"/>
-              <rect x="164" y="252" width="76" height="7" rx="3.5" class="m-mute"/><rect x="164" y="266" width="52" height="7" rx="3.5" class="m-mute"/>
-              <rect x="294" y="252" width="76" height="7" rx="3.5" class="m-mute"/><rect x="294" y="266" width="52" height="7" rx="3.5" class="m-mute"/>
+              <!-- title bar -->
+              <path d="M0 14a14 14 0 0 1 14-14h392a14 14 0 0 1 14 14v20H0Z" class="m-ink"/>
+              <circle cx="18" cy="17" r="4" fill="#f87171"/><circle cx="32" cy="17" r="4" class="m-accent"/><circle cx="46" cy="17" r="4" fill="#4ade80"/>
+              <rect x="66" y="8" width="72" height="26" rx="6" fill="#1d3394"/>
+              <text x="76" y="25" class="m-code" fill="#fff">app.ts</text>
+              <text x="152" y="25" class="m-code" fill="#94a3c8">index.html</text>
+              <!-- code pane -->
+              <path d="M0 34H232V300H14a14 14 0 0 1-14-14Z" fill="#14236b"/>
+              <g class="m-code" fill="#5b6bab">
+                <text x="12" y="58">1</text><text x="12" y="76">2</text><text x="12" y="94">3</text><text x="12" y="112">4</text>
+                <text x="12" y="130">5</text><text x="12" y="148">6</text><text x="12" y="166">7</text><text x="12" y="184">8</text><text x="12" y="202">9</text>
+              </g>
+              <g class="m-code">
+                <text x="32" y="58"><tspan fill="#a5b4fc">import</tspan><tspan fill="#fff"> { build } </tspan><tspan fill="#a5b4fc">from</tspan><tspan fill="#86efac"> 'lwk'</tspan></text>
+                <text x="32" y="94"><tspan fill="#a5b4fc">const</tspan><tspan fill="#7dd3fc"> app</tspan><tspan fill="#fff"> = </tspan><tspan fill="#e8ec1a">build</tspan><tspan fill="#fff">({</tspan></text>
+                <text x="46" y="112"><tspan fill="#7dd3fc">web</tspan><tspan fill="#fff">: </tspan><tspan fill="#fb923c">true</tspan><tspan fill="#fff">,</tspan></text>
+                <text x="46" y="130"><tspan fill="#7dd3fc">ios</tspan><tspan fill="#fff">: </tspan><tspan fill="#fb923c">true</tspan><tspan fill="#fff">,</tspan></text>
+                <text x="46" y="148"><tspan fill="#7dd3fc">android</tspan><tspan fill="#fff">: </tspan><tspan fill="#fb923c">true</tspan><tspan fill="#fff">,</tspan></text>
+                <text x="32" y="166" fill="#fff">});</text>
+                <text x="32" y="202"><tspan fill="#7dd3fc">app</tspan><tspan fill="#fff">.</tspan><tspan fill="#e8ec1a">deploy</tspan><tspan fill="#fff">();</tspan></text>
+              </g>
+              <rect x="121" y="191" width="2" height="14" class="m-accent"><animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/></rect>
+              <!-- terminal -->
+              <path d="M0 232H232V300H14a14 14 0 0 1-14-14Z" fill="#0a1647"/>
+              <text x="14" y="254" class="m-code"><tspan fill="#5b6bab">$</tspan><tspan fill="#fff"> npm run build</tspan></text>
+              <text x="14" y="274" class="m-code"><tspan fill="#4ade80">✓</tspan><tspan fill="#94a3c8"> web · ios · android</tspan></text>
+              <!-- live preview -->
+              <rect x="244" y="46" width="164" height="16" rx="8" class="m-soft"/>
+              <circle cx="254" cy="54" r="3" fill="#4ade80"/>
+              <rect x="262" y="51" width="60" height="6" rx="3" class="m-mute"/>
+              <rect x="244" y="72" width="164" height="78" rx="10" class="m-navy"/>
+              <rect x="256" y="86" width="96" height="9" rx="4.5" class="m-white"/>
+              <rect x="256" y="101" width="70" height="9" rx="4.5" class="m-white" opacity=".7"/>
+              <rect x="256" y="122" width="52" height="16" rx="8" class="m-accent"/>
+              <path d="M372 92L392 112L372 132L352 112Z" fill="#1d3394"/>
+              <path d="M372 102L382 112L372 122L362 112Z" class="m-accent"/>
+              <rect x="244" y="160" width="78" height="62" rx="9" class="m-soft m-line"/>
+              <rect x="330" y="160" width="78" height="62" rx="9" class="m-soft m-line"/>
+              <rect x="254" y="170" width="18" height="18" rx="5" class="m-accent"/>
+              <rect x="340" y="170" width="18" height="18" rx="5" class="m-navy"/>
+              <rect x="254" y="196" width="52" height="6" rx="3" class="m-mute"/><rect x="254" y="208" width="34" height="6" rx="3" class="m-mute"/>
+              <rect x="340" y="196" width="52" height="6" rx="3" class="m-mute"/><rect x="340" y="208" width="34" height="6" rx="3" class="m-mute"/>
+              <rect x="244" y="232" width="164" height="54" rx="9" class="m-soft m-line"/>
+              <polyline points="254,274 278,262 298,268 322,250 346,256 372,242 398,248" fill="none" stroke="#1d3394" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="372" cy="242" r="4" class="m-accent"/>
             </svg>
             </figure>
             <figure class="visual-app" style="margin:0">
@@ -1223,21 +1333,30 @@
               <rect width="130" height="260" rx="23" class="m-ink"/>
               <rect x="6" y="6" width="118" height="248" rx="17" class="m-white"/>
               <rect x="47" y="12" width="36" height="8" rx="4" class="m-ink"/>
-              <rect x="16" y="32" width="98" height="52" rx="12" class="m-navy"/>
-              <rect x="26" y="44" width="52" height="8" rx="4" class="m-white"/>
-              <rect x="26" y="58" width="34" height="8" rx="4" class="m-accent"/>
-              <rect x="16" y="96" width="98" height="36" rx="10" class="m-soft"/>
-              <circle cx="33" cy="114" r="9" class="m-accent"/>
-              <rect x="49" y="108" width="52" height="6" rx="3" class="m-mute"/><rect x="49" y="119" width="34" height="6" rx="3" class="m-mute"/>
-              <rect x="16" y="140" width="98" height="36" rx="10" class="m-soft"/>
-              <circle cx="33" cy="158" r="9" class="m-navy"/>
-              <rect x="49" y="152" width="52" height="6" rx="3" class="m-mute"/><rect x="49" y="163" width="34" height="6" rx="3" class="m-mute"/>
-              <rect x="20" y="198" width="12" height="16" rx="3" class="m-mute"/><rect x="40" y="188" width="12" height="26" rx="3" class="m-mute"/>
-              <rect x="60" y="180" width="12" height="34" rx="3" class="m-accent"/><rect x="80" y="192" width="12" height="22" rx="3" class="m-mute"/><rect x="100" y="184" width="12" height="30" rx="3" class="m-mute"/>
+              <rect x="16" y="30" width="20" height="20" rx="6" class="m-navy"/>
+              <path d="M21 35V45H31" fill="none" stroke="#e8ec1a" stroke-width="2.5"/>
+              <circle cx="106" cy="40" r="8" class="m-soft"/>
+              <rect x="16" y="60" width="98" height="58" rx="12" class="m-navy"/>
+              <rect x="26" y="72" width="44" height="7" rx="3.5" class="m-white" opacity=".7"/>
+              <rect x="26" y="86" width="62" height="12" rx="6" class="m-white"/>
+              <rect x="26" y="104" width="30" height="6" rx="3" class="m-accent"/>
+              <rect x="16" y="128" width="46" height="46" rx="10" class="m-soft"/>
+              <rect x="68" y="128" width="46" height="46" rx="10" class="m-soft"/>
+              <circle cx="39" cy="146" r="9" class="m-accent"/>
+              <rect x="82" y="137" width="18" height="18" rx="5" class="m-navy"/>
+              <rect x="25" y="162" width="28" height="5" rx="2.5" class="m-mute"/>
+              <rect x="77" y="162" width="28" height="5" rx="2.5" class="m-mute"/>
+              <rect x="16" y="184" width="98" height="28" rx="14" class="m-accent"/>
+              <rect x="44" y="195" width="42" height="6" rx="3" class="m-ink"/>
               <path d="M6 224H124V237a17 17 0 0 1-17 17H23a17 17 0 0 1-17-17Z" class="m-soft"/>
               <circle cx="35" cy="239" r="5" class="m-accent"/><circle cx="65" cy="239" r="5" class="m-mute"/><circle cx="95" cy="239" r="5" class="m-mute"/>
             </svg>
             </figure>
+            <!-- floating badges -->
+            <div class="visual-chip visual-chip--code" aria-hidden="true">&lt;/&gt;</div>
+            <div class="visual-chip visual-chip--deploy" aria-hidden="true">
+              <span class="visual-chip-dot"></span>Nasazeno · 99.9 % uptime
+            </div>
           </div>
         </div>
       </div>
@@ -1364,85 +1483,67 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 7. SECTION "KONTAKT" (#kontakt) — STRICTLY 3 COLUMNS ONLY           -->
+    <!-- 7. SECTION "KONTAKT" (#kontakt) — SINGLE CARD                     -->
     <!-- =================================================================== -->
     <section id="kontakt" class="section-block bg-surface" style="border-bottom: none;">
       <div class="container">
         <div class="section-accent"></div>
         <h2 class="section-title">Kontakt</h2>
 
-        <div class="contact-grid">
-          <!-- Column 1: Adresa -->
-          <div class="contact-card">
+        <div class="contact-card contact-card--single">
+          <div class="contact-row">
+            <div class="contact-icon-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
             <div>
-              <div class="contact-icon-wrap">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-              </div>
               <div class="contact-label">Adresa</div>
-              <p class="contact-value">
-                Stará Ves 197<br />
-                750 02 Přerov
-              </p>
+              <p class="contact-value">Stará Ves 197, 750 02 Přerov</p>
             </div>
           </div>
 
-          <!-- Column 2: IČO -->
-          <div class="contact-card">
+          <div class="contact-row">
+            <div class="contact-icon-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+            </div>
             <div>
-              <div class="contact-icon-wrap">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                  <line x1="16" y1="13" x2="8" y2="13"></line>
-                  <line x1="16" y1="17" x2="8" y2="17"></line>
-                </svg>
-              </div>
               <div class="contact-label">IČO</div>
               <p id="ico-value" class="contact-value">72489928</p>
             </div>
-
-            <button
-              type="button"
-              class="copy-action-btn"
-              data-copy-target="ico-value"
-              data-copy-message="IČO 72489928 zkopírováno"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <span class="copy-label">Kopírovat IČO</span>
-            </button>
           </div>
 
-          <!-- Column 3: E-mail -->
-          <div class="contact-card">
-            <div>
-              <div class="contact-icon-wrap">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                  <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-              </div>
-              <div class="contact-label">E-mail</div>
-              <a id="email-value" href="mailto:info@luweko.cz" class="contact-mailto">info@luweko.cz</a>
-            </div>
-
-            <button
-              type="button"
-              class="copy-action-btn"
-              data-copy-target="email-value"
-              data-copy-message="E-mail info@luweko.cz zkopírován"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          <div class="contact-row">
+            <div class="contact-icon-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
               </svg>
-              <span class="copy-label">Kopírovat e-mail</span>
-            </button>
+            </div>
+            <div class="contact-row-main">
+              <div>
+                <div class="contact-label">E-mail</div>
+                <a id="email-value" href="mailto:info@luweko.cz" class="contact-mailto">info@luweko.cz</a>
+              </div>
+              <button
+                type="button"
+                class="copy-action-btn"
+                data-copy-target="email-value"
+                data-copy-message="E-mail info@luweko.cz zkopírován"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span class="copy-label">Kopírovat e-mail</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1457,26 +1558,18 @@
       <div class="footer-brand-copy">
         <a href="#" class="logo-link" aria-label="LUWEKO — Nahoru">
           <!-- Luweko logo (SVG) -->
-          <svg class="lw-logo footer-logo-svg" viewBox="0 0 340 64" role="img" aria-label="LUWEKO" xmlns="http://www.w3.org/2000/svg">
+          <svg class="lw-logo footer-logo-svg" viewBox="0 0 312 64" role="img" aria-label="LUWEKO" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="lwgF" x1="0" y1="1" x2="1" y2="0">
                 <stop offset="0" stop-color="#0a1647"/>
                 <stop offset="1" stop-color="#1d3394"/>
               </linearGradient>
-              <clipPath id="lwgFc"><rect width="92" height="64" rx="15"/></clipPath>
             </defs>
-            <!-- badge with LWK -->
-            <g clip-path="url(#lwgFc)">
-              <rect width="92" height="64" fill="url(#lwgF)"/>
-              <path d="M54 0H92V26Z" fill="#e8ec1a"/>
-            </g>
-            <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="miter" stroke-miterlimit="3">
-              <path d="M15 24V47H27"/>
-              <path d="M34 24L40 47L47 31L54 47L60 24"/>
-              <path d="M69 24V47M80 24L70 36M73 32L81 47"/>
-            </g>
+            <!-- geometric L mark -->
+            <path d="M0 0H18V46H64V64H0Z" fill="url(#lwgF)"/>
+            <path d="M26 0L64 38H26Z" fill="#e8ec1a"/>
             <!-- wordmark -->
-            <g transform="translate(-10 0)">
+            <g transform="translate(-39 0)">
               <g fill="none" stroke="#0f1d5c" stroke-width="6" stroke-miterlimit="2">
                 <path d="M121 14V47H140"/>
                 <path d="M151 14V36A11 11 0 0 0 173 36V14"/>
@@ -1741,30 +1834,22 @@
       renderReferences('web-aplikace');
 
       /* ------------------------------------------------------------------- */
-      /* 2. Auto-Hiding Top Bar on Scroll (70px threshold)                   */
+      /* 2. Collapse Top Bar to Burger on Scroll (70px threshold)             */
       /* ------------------------------------------------------------------- */
       const siteHeader = document.getElementById('site-header');
-      let lastScrollY = window.scrollY || 0;
       let isDrawerOpen = false;
       let ticking = false;
 
       function updateHeaderVisibility() {
-        const currentY = window.scrollY || 0;
-
-        if (isDrawerOpen || currentY <= 70) {
-          siteHeader.classList.remove('is-hidden');
-          siteHeader.classList.add('is-visible');
-        } else if (currentY > lastScrollY && currentY > 70) {
-          siteHeader.classList.remove('is-visible');
-          siteHeader.classList.add('is-hidden');
-        } else if (currentY < lastScrollY) {
-          siteHeader.classList.remove('is-hidden');
-          siteHeader.classList.add('is-visible');
+        const compact = (window.scrollY || 0) > 70;
+        if (!compact && isDrawerOpen && window.innerWidth >= 768) {
+          setDrawerState(false);
         }
-
-        lastScrollY = currentY < 0 ? 0 : currentY;
+        siteHeader.classList.toggle('is-compact', compact);
         ticking = false;
       }
+
+      updateHeaderVisibility();
 
       window.addEventListener('scroll', () => {
         if (!ticking) {
@@ -1789,11 +1874,6 @@
         mobileDrawer.classList.toggle('is-open', open);
         iconHamburger.style.display = open ? 'none' : 'block';
         iconClose.style.display = open ? 'block' : 'none';
-
-        if (open) {
-          siteHeader.classList.remove('is-hidden');
-          siteHeader.classList.add('is-visible');
-        }
       }
 
       hamburgerBtn.addEventListener('click', () => {
@@ -1807,7 +1887,7 @@
       });
 
       window.addEventListener('resize', () => {
-        if (window.innerWidth >= 768 && isDrawerOpen) {
+        if (window.innerWidth >= 768 && isDrawerOpen && !siteHeader.classList.contains('is-compact')) {
           setDrawerState(false);
         }
       });
