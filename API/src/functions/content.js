@@ -1,7 +1,7 @@
 const { app } = require("@azure/functions");
 const { table, isAdmin, err } = require("../lib");
 
-const CATS = ["web", "enterprise", "mobile"];
+const CATS = ["web-aplikace", "mobilni-aplikace", "vlastni-projekty", "ostatni-reference", "outsourcing-skoleni"];
 const str = (v, n) => String(v ?? "").slice(0, n);
 
 async function read(key, fallback) {
@@ -28,18 +28,9 @@ app.http("references", { methods: ["GET", "POST"], authLevel: "anonymous", route
     if (!Array.isArray(b) || b.length > 100) return err(400, "Neplatná data.");
     const clean = b.map((r) => ({
       title: str(r?.title, 200),
-      category: CATS.includes(r?.category) ? r.category : "web",
+      category: CATS.includes(r?.category) ? r.category : "web-aplikace",
       description: str(r?.description, 1500),
       tech: (Array.isArray(r?.tech) ? r.tech : []).slice(0, 20).map((t) => str(t, 60))
     }));
     return (await write("references", clean)) ? { jsonBody: { ok: true } } : err(413, "Data jsou příliš velká.");
-  } });
-
-app.http("showcase", { methods: ["GET", "POST"], authLevel: "anonymous", route: "showcase",
-  handler: async (req) => {
-    if (req.method === "GET") return { jsonBody: await read("showcase", {}) };
-    if (!isAdmin(req)) return err(403, "Nemáte oprávnění.");
-    const b = await req.json().catch(() => null);
-    if (!b || !Array.isArray(b.items) || b.items.length > 20) return err(400, "Neplatná data.");
-    return (await write("showcase", b)) ? { jsonBody: { ok: true } } : err(413, "Data jsou příliš velká.");
   } });
