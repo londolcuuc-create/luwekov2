@@ -1213,6 +1213,31 @@
     @media (prefers-reduced-motion: reduce) {
       .reveal { transform: translateY(40px); transition-duration: 0.6s; }
     }
+  
+    /* ---- Rezervace + administrace ---- */
+    .res-note { color: var(--ink-secondary); max-width: 640px; margin-bottom: 24px; }
+    .res-days { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 720px) { .res-days { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .res-days { grid-template-columns: repeat(3, 1fr); } }
+    .res-day { background: var(--bg-page); border: 1px solid var(--border-hairline); border-radius: var(--radius-md); padding: 20px; }
+    .res-day h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; margin-bottom: 12px; text-transform: capitalize; }
+    .res-times { display: flex; flex-wrap: wrap; gap: 8px; }
+    .res-time { padding: 8px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-hairline); background: var(--bg-surface); color: var(--ink-primary); font-size: .875rem; font-weight: 600; transition: background-color .18s ease, border-color .18s ease; }
+    .res-time:hover { background: var(--accent); border-color: var(--accent); }
+    .res-admin { margin-bottom: 28px; padding: 18px; border: 1px dashed var(--accent-ink); border-radius: var(--radius-md); background: #fffbeb; }
+    .res-admin[hidden] { display: none; }
+    .res-admin h3 { font-family: var(--font-display); font-size: 1rem; margin-bottom: 12px; }
+    .res-inline { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+    .res-inline > div { flex: 1; min-width: 110px; }
+    .res-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 10px 0; border-top: 1px solid var(--border-hairline); font-size: .875rem; }
+    .res-tag { padding: 2px 8px; border-radius: 99px; font-size: .75rem; font-weight: 600; }
+    .res-tag.free { background: #dcfce7; color: #166534; }
+    .res-tag.booked { background: #fee2e2; color: #991b1b; }
+    .res-form label { display: block; font-size: .8125rem; font-weight: 600; margin: 12px 0 4px; }
+    .res-form input, .res-form textarea, .res-form select { width: 100%; padding: 10px 12px; border: 1px solid var(--border-hairline); border-radius: var(--radius-sm); font: inherit; background: #fff; color: var(--ink-primary); }
+    .res-err { display: none; color: #b91c1c; font-size: .8125rem; margin-top: 10px; }
+    .btn-sm { padding: 7px 12px; font-size: .8125rem; }
+    .ref-admin { display: flex; gap: 8px; margin-top: 6px; }
   </style>
 </head>
 <body>
@@ -1290,6 +1315,7 @@
         <a href="#o-nas">O nás</a>
         <a href="#reference">Reference</a>
         <a href="#klienti">Klienti</a>
+        <a href="#rezervace">Rezervace</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
 
@@ -1320,6 +1346,7 @@
         <a href="#o-nas" class="mobile-nav-link">O nás</a>
         <a href="#reference" class="mobile-nav-link">Reference</a>
         <a href="#klienti" class="mobile-nav-link">Klienti</a>
+        <a href="#rezervace" class="mobile-nav-link">Rezervace</a>
         <a href="#kontakt" class="mobile-nav-link">Kontakt</a>
       </nav>
     </div>
@@ -1501,6 +1528,8 @@
           </button>
         </div>
 
+        <div id="ref-admin-bar" class="res-admin" hidden><button type="button" id="ref-add" class="btn-primary btn-sm">+ Přidat referenci</button></div>
+
         <div id="ref-grid" class="ref-grid" aria-live="polite"></div>
       </div>
     </section>
@@ -1558,6 +1587,28 @@
             </svg>
           </a>
         </div>
+      </div>
+    </section>
+
+    <section id="rezervace" class="section-block bg-surface">
+      <div class="container">
+        <div class="section-accent"></div>
+        <h2 class="section-title">Rezervace schůzky</h2>
+        <p class="res-note">Vyberte si volný termín a zanechte nám kontakt. Časy jsou uvedeny v čase Praha.</p>
+
+        <div id="res-admin" class="res-admin res-form" hidden>
+          <h3>Administrace termínů</h3>
+          <div class="res-inline">
+            <div><label for="s-date">Datum</label><input id="s-date" type="date"></div>
+            <div><label for="s-from">Od</label><input id="s-from" type="time" value="09:00"></div>
+            <div><label for="s-to">Do</label><input id="s-to" type="time" value="12:00"></div>
+            <div><label for="s-len">Délka schůzky</label><select id="s-len"><option value="15">15 min</option><option value="30" selected>30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></div>
+            <div style="flex:0"><button type="button" id="slot-add" class="btn-primary">Přidat termíny</button></div>
+          </div>
+          <div id="admin-slots" style="margin-top:18px"></div>
+        </div>
+
+        <div id="slots-list" class="res-days"><p class="res-note">Načítám termíny…</p></div>
       </div>
     </section>
 
@@ -1687,11 +1738,46 @@
         </p>
       </div>
 
+      <button type="button" id="admin-btn" class="footer-link-btn">Admin</button>
+
       <button type="button" id="footer-cookie-btn" class="footer-cookie-trigger">
         Nastavení cookies
       </button>
     </div>
   </footer>
+
+  <div id="booking-modal" class="cookie-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+    <div class="cookie-modal-dialog">
+      <form id="booking-form">
+        <div class="cookie-modal-head"><h3 id="booking-title" class="cookie-modal-title">Rezervace schůzky</h3><button type="button" class="cookie-modal-close" data-close aria-label="Zavřít okno">✕</button></div>
+        <div class="cookie-modal-body res-form">
+          <p id="booking-when" style="font-weight:600"></p>
+          <label for="b-name">Jméno a příjmení</label><input id="b-name" required maxlength="100" autocomplete="name">
+          <label for="b-email">E-mail</label><input id="b-email" type="email" required maxlength="150" autocomplete="email">
+          <label for="b-phone">Telefon (nepovinné)</label><input id="b-phone" type="tel" maxlength="40" autocomplete="tel">
+          <label for="b-note">Poznámka (nepovinné)</label><textarea id="b-note" rows="3" maxlength="500"></textarea>
+          <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input id="b-consent" type="checkbox" required style="width:auto;margin-top:3px"><span>Souhlasím se zpracováním osobních údajů za účelem vyřízení rezervace (<button type="button" id="b-privacy" class="footer-link-btn">zásady</button>).</span></label>
+          <p id="booking-err" class="res-err"></p>
+        </div>
+        <div class="cookie-modal-foot"><button type="button" class="cookie-btn-secondary" data-close>Zrušit</button><button type="submit" id="booking-submit" class="cookie-btn-primary">Rezervovat</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="ref-modal" class="cookie-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ref-modal-title">
+    <div class="cookie-modal-dialog">
+      <form id="ref-form">
+        <div class="cookie-modal-head"><h3 id="ref-modal-title" class="cookie-modal-title">Reference</h3><button type="button" class="cookie-modal-close" data-close aria-label="Zavřít okno">✕</button></div>
+        <div class="cookie-modal-body res-form">
+          <label for="r-cat">Kategorie</label>
+          <select id="r-cat"><option value="web-aplikace">Web aplikace</option><option value="mobilni-aplikace">Mobilní aplikace</option><option value="vlastni-projekty">Vlastní projekty</option><option value="ostatni-reference">Ostatní reference</option><option value="outsourcing-skoleni">Outsourcing, Školení</option></select>
+          <label for="r-title">Název</label><input id="r-title" required maxlength="200">
+          <label for="r-desc">Popis</label><textarea id="r-desc" rows="6" required maxlength="1500"></textarea>
+        </div>
+        <div class="cookie-modal-foot"><button type="button" class="cookie-btn-secondary" data-close>Zrušit</button><button type="submit" class="cookie-btn-primary">Uložit</button></div>
+      </form>
+    </div>
+  </div>
 
   <!-- ===================================================================== -->
   <!-- TOAST NOTIFICATION                                                    -->
@@ -1874,6 +1960,7 @@
         }
       };
 
+      let currentCat = 'web-aplikace';
       const refGrid = document.getElementById('ref-grid');
       const refCounter = document.getElementById('ref-counter');
       const filterTabs = document.querySelectorAll('.filter-tab');
@@ -1881,6 +1968,7 @@
       function renderReferences(categoryKey) {
         const category = REFERENCES_DATA[categoryKey];
         if (!category) return;
+        currentCat = categoryKey;
 
         filterTabs.forEach((tab) => {
           const isSelected = tab.getAttribute('data-category') === categoryKey;
@@ -1911,6 +1999,21 @@
           card.appendChild(badge);
           card.appendChild(title);
           card.appendChild(desc);
+          if (window.__isAdmin) {
+            const bar = document.createElement('div');
+            bar.className = 'ref-admin';
+            [['edit', 'Upravit'], ['del', 'Smazat']].forEach(([act, label]) => {
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'btn-secondary btn-sm';
+              b.textContent = label;
+              b.dataset.ref = act;
+              b.dataset.cat = categoryKey;
+              b.dataset.idx = String(idx);
+              bar.appendChild(b);
+            });
+            card.appendChild(bar);
+          }
           refGrid.appendChild(card);
         });
       }
@@ -1923,6 +2026,7 @@
 
       // Default active category: Web aplikace
       renderReferences('web-aplikace');
+      window.__refs = { data: REFERENCES_DATA, render: renderReferences, cat: () => currentCat };
 
       /* ------------------------------------------------------------------- */
       /* 2. Collapse Top Bar to Burger on Scroll (70px threshold)             */
@@ -1999,6 +2103,8 @@
           toast.classList.remove('is-visible');
         }, 2200);
       }
+
+      window.__toast = showToast;
 
       copyButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -2144,6 +2250,169 @@
         });
       }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
       els.forEach(function (el) { io.observe(el); });
+    });
+  </script>
+  <script>
+    /* Rezervace, přihlášení správce (GitHub přes Azure Static Web Apps) a úprava referencí */
+    document.addEventListener('DOMContentLoaded', function () {
+      const $ = (id) => document.getElementById(id);
+      const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const toast = (m) => (window.__toast ? window.__toast(m) : alert(m));
+      const open = (id) => $(id).classList.add('is-open');
+      const close = (id) => $(id).classList.remove('is-open');
+      const R = window.__refs;
+      let isAdmin = false, free = [], cur = null, editing = null;
+
+      async function api(path, opts) {
+        const r = await fetch(path, Object.assign({ headers: { 'Content-Type': 'application/json' }, cache: 'no-store' }, opts));
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) throw Object.assign(new Error(d.error || 'Požadavek se nezdařil.'), { status: r.status });
+        return d;
+      }
+
+      /* ---- časy vždy v pražském čase ---- */
+      const TZ = 'Europe/Prague';
+      const dayLong = new Intl.DateTimeFormat('cs-CZ', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      const dayKey = new Intl.DateTimeFormat('en-CA', { timeZone: TZ });
+      const hm = new Intl.DateTimeFormat('cs-CZ', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
+      function offsetMs(utc) {
+        const p = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(utc));
+        const g = (t) => Number(p.find((x) => x.type === t).value);
+        return Date.UTC(g('year'), g('month') - 1, g('day'), g('hour'), g('minute'), g('second')) - Math.floor(utc / 1000) * 1000;
+      }
+      function pragueMs(date, time) {
+        const [y, m, d] = date.split('-').map(Number), [h, mi] = time.split(':').map(Number);
+        const guess = Date.UTC(y, m - 1, d, h, mi);
+        return guess - offsetMs(guess - offsetMs(guess));
+      }
+
+      /* ---- veřejné volné termíny ---- */
+      async function loadSlots() {
+        const box = $('slots-list');
+        try { free = await api('/api/slots'); }
+        catch (e) { box.innerHTML = '<p class="res-note">Rezervační systém je momentálně nedostupný. Ozvěte se nám prosím přes kontakt níže.</p>'; return; }
+        if (!free.length) { box.innerHTML = '<p class="res-note">Aktuálně nejsou vypsané žádné volné termíny. Ozvěte se nám prosím přes kontakt níže.</p>'; return; }
+        const days = new Map();
+        free.forEach((s) => {
+          const d = new Date(s.start), k = dayKey.format(d);
+          if (!days.has(k)) days.set(k, { label: dayLong.format(d), items: [] });
+          days.get(k).items.push(s);
+        });
+        box.innerHTML = [...days.values()].map((g) => '<div class="res-day"><h3>' + esc(g.label) + '</h3><div class="res-times">' +
+          g.items.map((s) => '<button type="button" class="res-time" data-id="' + esc(s.id) + '">' + hm.format(new Date(s.start)) + '–' + hm.format(new Date(s.end)) + '</button>').join('') +
+          '</div></div>').join('');
+      }
+      $('slots-list').addEventListener('click', (e) => {
+        const b = e.target.closest('.res-time'); if (!b) return;
+        cur = free.find((s) => s.id === b.dataset.id); if (!cur) return;
+        const d = new Date(cur.start);
+        $('booking-when').textContent = dayLong.format(d) + ', ' + hm.format(d) + '–' + hm.format(new Date(cur.end)) + ' (čas Praha)';
+        $('booking-err').style.display = 'none';
+        open('booking-modal');
+      });
+      $('b-privacy').addEventListener('click', () => $('footer-privacy-link').click());
+      $('booking-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const err = $('booking-err'), btn = $('booking-submit');
+        err.style.display = 'none'; btn.disabled = true;
+        try {
+          await api('/api/book', { method: 'POST', body: JSON.stringify({ slotId: cur.id, name: $('b-name').value.trim(), email: $('b-email').value.trim(), phone: $('b-phone').value.trim(), note: $('b-note').value.trim(), consent: $('b-consent').checked }) });
+          close('booking-modal'); e.target.reset(); toast('Rezervace byla uložena. Děkujeme!');
+        } catch (x) {
+          if (x.status === 409) { close('booking-modal'); toast(x.message); }
+          else { err.textContent = x.message; err.style.display = 'block'; }
+        }
+        btn.disabled = false; loadSlots(); if (isAdmin) loadAdmin();
+      });
+
+      /* ---- správce: termíny ---- */
+      function row(s) {
+        const d = new Date(s.start), booked = s.status === 'booked';
+        return '<div class="res-row"><div><strong>' + esc(dayLong.format(d)) + ', ' + hm.format(d) + '–' + hm.format(new Date(s.end)) + '</strong> <span class="res-tag ' + (booked ? 'booked' : 'free') + '">' + (booked ? 'rezervováno' : 'volný') + '</span>' +
+          (booked ? '<br>' + esc(s.clientName) + ' · <a href="mailto:' + esc(s.clientEmail) + '">' + esc(s.clientEmail) + '</a>' + (s.clientPhone ? ' · ' + esc(s.clientPhone) : '') + (s.note ? '<br><em>' + esc(s.note) + '</em>' : '') : '') +
+          '</div><div style="display:flex;gap:8px">' + (booked ? '<button type="button" class="btn-secondary btn-sm" data-act="free" data-id="' + esc(s.id) + '">Zrušit rezervaci</button>' : '') +
+          '<button type="button" class="btn-secondary btn-sm" data-act="del" data-id="' + esc(s.id) + '">Smazat</button></div></div>';
+      }
+      async function loadAdmin() {
+        try {
+          const list = await api('/api/admin/slots');
+          $('admin-slots').innerHTML = list.length ? list.map(row).join('') : '<p class="res-note">Zatím žádné termíny.</p>';
+        } catch (e) { if (e.status === 401 || e.status === 403) setAdmin(false); }
+      }
+      $('admin-slots').addEventListener('click', async (e) => {
+        const b = e.target.closest('[data-act]'); if (!b) return;
+        if (!confirm(b.dataset.act === 'del' ? 'Smazat tento termín?' : 'Zrušit rezervaci a uvolnit termín?')) return;
+        try { await api('/api/admin/slots/' + b.dataset.id, { method: b.dataset.act === 'del' ? 'DELETE' : 'POST' }); loadAdmin(); loadSlots(); }
+        catch (x) { toast(x.message); }
+      });
+      $('slot-add').addEventListener('click', async () => {
+        const d = $('s-date').value, f = $('s-from').value, t = $('s-to').value, len = Number($('s-len').value) * 60000;
+        if (!d || !f || !t) return toast('Vyplňte datum a časy.');
+        const a = pragueMs(d, f), z = pragueMs(d, t), slots = [];
+        for (let x = a; x + len <= z && slots.length < 100; x += len) slots.push({ start: new Date(x).toISOString(), end: new Date(x + len).toISOString() });
+        if (!slots.length) return toast('Časový rozsah je pro zvolenou délku příliš krátký.');
+        try { const r = await api('/api/admin/slots', { method: 'POST', body: JSON.stringify({ slots }) }); toast('Přidáno termínů: ' + r.created); loadAdmin(); loadSlots(); }
+        catch (x) { toast(x.message); }
+      });
+
+      /* ---- správce: reference ---- */
+      const flatten = () => Object.entries(R.data).flatMap(([k, c]) => c.items.map((i) => ({ category: k, title: i.title, description: i.description })));
+      const saveRefs = () => api('/api/references', { method: 'POST', body: JSON.stringify(flatten()) });
+      async function loadRefs() {
+        try {
+          const list = await api('/api/references');
+          if (!Array.isArray(list) || !list.length) return; // server je prázdný => zůstanou výchozí reference
+          Object.values(R.data).forEach((c) => { c.items = []; });
+          list.forEach((i) => { if (R.data[i.category]) R.data[i.category].items.push({ title: i.title, description: i.description }); });
+          R.render(R.cat());
+        } catch (e) { /* bez API zůstanou výchozí reference */ }
+      }
+      function openRef(cat, idx) {
+        editing = idx >= 0 ? { cat, idx } : null;
+        const it = editing ? R.data[cat].items[idx] : { title: '', description: '' };
+        $('r-cat').value = cat; $('r-title').value = it.title; $('r-desc').value = it.description;
+        $('ref-modal-title').textContent = editing ? 'Upravit referenci' : 'Nová reference';
+        open('ref-modal');
+      }
+      $('ref-add').addEventListener('click', () => openRef(R.cat(), -1));
+      $('ref-grid').addEventListener('click', async (e) => {
+        const b = e.target.closest('[data-ref]'); if (!b) return;
+        const cat = b.dataset.cat, idx = Number(b.dataset.idx);
+        if (b.dataset.ref === 'edit') return openRef(cat, idx);
+        if (!confirm('Smazat tuto referenci?')) return;
+        const removed = R.data[cat].items.splice(idx, 1)[0];
+        try { await saveRefs(); toast('Reference smazána.'); }
+        catch (x) { R.data[cat].items.splice(idx, 0, removed); toast(x.message); }
+        R.render(R.cat());
+      });
+      $('ref-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const cat = $('r-cat').value, item = { title: $('r-title').value.trim(), description: $('r-desc').value.trim() };
+        const backup = JSON.stringify(R.data);
+        if (editing && editing.cat === cat) R.data[cat].items[editing.idx] = item;
+        else { if (editing) R.data[editing.cat].items.splice(editing.idx, 1); R.data[cat].items.unshift(item); }
+        try { await saveRefs(); close('ref-modal'); toast('Reference uložena.'); R.render(cat); }
+        catch (x) { const old = JSON.parse(backup); Object.keys(old).forEach((k) => { R.data[k].items = old[k].items; }); toast(x.message); R.render(R.cat()); }
+      });
+
+      /* ---- přihlášení ---- */
+      function setAdmin(v) {
+        isAdmin = v; window.__isAdmin = v;
+        $('res-admin').hidden = !v; $('ref-admin-bar').hidden = !v;
+        $('admin-btn').textContent = v ? 'Odhlásit (admin)' : 'Admin';
+        R.render(R.cat());
+        if (v) loadAdmin();
+      }
+      $('admin-btn').addEventListener('click', () => {
+        location.href = isAdmin ? '/.auth/logout?post_logout_redirect_uri=/' : '/.auth/login/github?post_login_redirect_uri=/';
+      });
+
+      ['booking-modal', 'ref-modal'].forEach((id) => $(id).addEventListener('click', (e) => { if (e.target === $(id) || e.target.closest('[data-close]')) close(id); }));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { close('booking-modal'); close('ref-modal'); } });
+
+      loadSlots();
+      loadRefs();
+      api('/api/session').then((d) => setAdmin(!!d.isAdmin)).catch(() => {});
     });
   </script>
 </body>
