@@ -1523,7 +1523,7 @@
             <div class="section-accent"></div>
             <h2 class="section-title">Reference</h2>
           </div>
-          <span id="ref-counter" class="ref-count">Web aplikace (6)</span>
+          <span id="ref-counter" class="ref-count">Web aplikace</span>
         </div>
 
         <div class="filter-bar" role="tablist" aria-label="Kategorie referencí">
@@ -1989,7 +1989,7 @@
 
       let currentCat = 'web-aplikace';
       const refGrid = document.getElementById('ref-grid');
-      const refCounter = document.getElementById('ref-counter');
+      //const refCounter = document.getElementById('ref-counter');
       const filterTabs = document.querySelectorAll('.filter-tab');
 
       function renderReferences(categoryKey) {
@@ -2003,7 +2003,7 @@
           tab.classList.toggle('is-active', isSelected);
         });
 
-        refCounter.textContent = `${category.label} (${category.items.length})`;
+        //refCounter.textContent = `${category.label} (${category.items.length})`;
         refGrid.innerHTML = '';
 
         category.items.forEach((project, idx) => {
