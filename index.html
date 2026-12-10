@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LUWEKO — Vývoj webových a mobilních aplikací na míru</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 226 154'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0.12' y1='0.82' x2='0.62' y2='0.22'%3E%3Cstop offset='0%25' stop-color='%23061844'/%3E%3Cstop offset='32%25' stop-color='%230b235a'/%3E%3Cstop offset='68%25' stop-color='%23ca8a04'/%3E%3Cstop offset='100%25' stop-color='%23facc15'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0' y1='0.95' x2='0.45' y2='0.35'%3E%3Cstop offset='0%25' stop-color='%23a16207'/%3E%3Cstop offset='35%25' stop-color='%23eab308'/%3E%3Cstop offset='100%25' stop-color='%23fde047'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4 125C24 82 42 52 88 26C112 13 128 6 142 3C132 32 120 58 109 79C72 95 36 111 4 125Z' fill='url(%23g1)'/%3E%3Cpath d='M7 132C44 116 80 100 115 82C106 114 92 138 64 148H26C12 148 5 141 7 132Z' fill='%23061844'/%3E%3Cpath d='M68 148C102 126 128 102 144 85C149 80 154 79 162 79H220C211 112 194 137 164 148Z' fill='url(%23g2)'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 226 154'%3E%3Cpath d='M4 125C24 82 42 52 88 26C112 13 128 6 142 3C132 32 120 58 109 79C72 95 36 111 4 125Z' fill='%23FFEF00'/%3E%3Cpath d='M7 132C44 116 80 100 115 82C106 114 92 138 64 148H26C12 148 5 141 7 132Z' fill='%23061844'/%3E%3Cpath d='M68 148C102 126 128 102 144 85C149 80 154 79 162 79H220C211 112 194 137 164 148Z' fill='%23FFEF00'/%3E%3C/svg%3E" />
   <meta name="description" content="Navrhujeme a vyvíjíme webové portály, mobilní aplikace a firemní software na zakázku již od roku 2002." />
 
   <!-- Google Fonts: Plus Jakarta Sans & Inter with clean system fallbacks -->
@@ -188,8 +188,7 @@
       flex-shrink: 0;
     }
 
-    .lw-logo { display: block; width: auto; flex-shrink: 0; transition: transform 0.25s ease; }
-    .logo-link:hover .lw-logo { transform: translateY(-1px); }
+    .lw-logo { display: block; width: auto; flex-shrink: 0; }
     .header-logo-svg { height: 34px; }
     .footer-logo-svg { height: 30px; }
 
@@ -1172,14 +1171,8 @@
     }
     .splash.is-done { opacity: 0; visibility: hidden; }
     .splash-logo { width: 128px; height: auto; overflow: visible; }
-    .splash-l {
-      clip-path: inset(0 0 100% 0);
-      animation: splash-l 0.6s cubic-bezier(.65,0,.35,1) 0.1s forwards;
-    }
-    .splash-w {
-      opacity: 0; transform-origin: 144px 115px; transform: scale(0.4) rotate(-20deg);
-      animation: splash-w 0.45s cubic-bezier(.34,1.56,.64,1) 0.6s forwards;
-    }
+    .splash-l { clip-path: none; }
+    .splash-w { opacity: 1; transform: none; }
     .splash-bar {
       position: absolute; left: 50%; top: calc(50% + 72px);
       width: 64px; height: 3px; margin-left: -32px;
@@ -1190,8 +1183,6 @@
       background: #14236b; border-radius: inherit;
       animation: splash-bar 0.9s ease-in-out infinite;
     }
-    @keyframes splash-l { to { clip-path: inset(0 0 0 0); } }
-    @keyframes splash-w { to { opacity: 1; transform: none; } }
     @keyframes splash-bar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
     @media (prefers-reduced-motion: reduce) {
       .splash-l, .splash-w { animation: none; clip-path: none; opacity: 1; transform: none; }
@@ -1241,24 +1232,11 @@
 <body>
   <div class="splash" id="splash" aria-hidden="true">
     <svg class="splash-logo" viewBox="0 0 226 154" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="lwgS" x1="0.12" y1="0.82" x2="0.62" y2="0.22">
-          <stop offset="0%" stop-color="#061844"/>
-          <stop offset="32%" stop-color="#0b235a"/>
-          <stop offset="68%" stop-color="#ca8a04"/>
-          <stop offset="100%" stop-color="#facc15"/>
-        </linearGradient>
-        <linearGradient id="lwgS2" x1="0" y1="0.95" x2="0.45" y2="0.35">
-          <stop offset="0%" stop-color="#a16207"/>
-          <stop offset="35%" stop-color="#eab308"/>
-          <stop offset="100%" stop-color="#fde047"/>
-        </linearGradient>
-      </defs>
       <g class="splash-l">
-        <path d="M 4 125 C 24 82, 42 52, 88 26 C 112 13, 128 6, 142 3 C 132 32, 120 58, 109 79 C 72 95, 36 111, 4 125 Z" fill="url(#lwgS)"/>
+        <path d="M 4 125 C 24 82, 42 52, 88 26 C 112 13, 128 6, 142 3 C 132 32, 120 58, 109 79 C 72 95, 36 111, 4 125 Z" fill="#FFEF00"/>
         <path d="M 7 132 C 44 116, 80 100, 115 82 C 106 114, 92 138, 64 148 L 26 148 C 12 148, 5 141, 7 132 Z" fill="#061844"/>
       </g>
-      <path class="splash-w" d="M 68 148 C 102 126, 128 102, 144 85 C 149 80, 154 79, 162 79 L 220 79 C 211 112, 194 137, 164 148 Z" fill="url(#lwgS2)"/>
+      <path class="splash-w" d="M 68 148 C 102 126, 128 102, 144 85 C 149 80, 154 79, 162 79 L 220 79 C 211 112, 194 137, 164 148 Z" fill="#FFEF00"/>
     </svg>
     <div class="splash-bar"></div>
   </div>
@@ -1288,24 +1266,11 @@
         <a href="#" class="logo-link" aria-label="LUWEKO — Úvod">
           <!-- Luweko logo (SVG) -->
           <svg class="lw-logo header-logo-svg" viewBox="0 0 946 154" role="img" aria-label="LUWEKO" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="lwBladeH" x1="0.12" y1="0.82" x2="0.62" y2="0.22">
-                <stop offset="0%" stop-color="#061844"/>
-                <stop offset="32%" stop-color="#0b235a"/>
-                <stop offset="68%" stop-color="#ca8a04"/>
-                <stop offset="100%" stop-color="#facc15"/>
-              </linearGradient>
-              <linearGradient id="lwPodRightH" x1="0" y1="0.95" x2="0.45" y2="0.35">
-                <stop offset="0%" stop-color="#a16207"/>
-                <stop offset="35%" stop-color="#eab308"/>
-                <stop offset="100%" stop-color="#fde047"/>
-              </linearGradient>
-            </defs>
             <!-- Brand Icon -->
             <g>
-              <path d="M 4 125 C 24 82, 42 52, 88 26 C 112 13, 128 6, 142 3 C 132 32, 120 58, 109 79 C 72 95, 36 111, 4 125 Z" fill="url(#lwBladeH)"/>
+              <path d="M 4 125 C 24 82, 42 52, 88 26 C 112 13, 128 6, 142 3 C 132 32, 120 58, 109 79 C 72 95, 36 111, 4 125 Z" fill="#FFEF00"/>
               <path d="M 7 132 C 44 116, 80 100, 115 82 C 106 114, 92 138, 64 148 L 26 148 C 12 148, 5 141, 7 132 Z" fill="#061844"/>
-              <path d="M 68 148 C 102 126, 128 102, 144 85 C 149 80, 154 79, 162 79 L 220 79 C 211 112, 194 137, 164 148 Z" fill="url(#lwPodRightH)"/>
+              <path d="M 68 148 C 102 126, 128 102, 144 85 C 149 80, 154 79, 162 79 L 220 79 C 211 112, 194 137, 164 148 Z" fill="#FFEF00"/>
             </g>
             <!-- Wordmark LUWEKO -->
             <g fill="none" stroke="#061844" stroke-width="15.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1318,7 +1283,7 @@
               <path d="M 818 49 L 762 86 L 818 123"/>
               <rect x="838" y="49" width="97" height="74" rx="34" ry="34"/>
             </g>
-            <line x1="627" y1="86" x2="714" y2="86" stroke="#facc15" stroke-width="15.5" stroke-linecap="round"/>
+            <line x1="627" y1="86" x2="714" y2="86" stroke="#FFEF00" stroke-width="15.5" stroke-linecap="round"/>
           </svg>
         </a>
 
@@ -1726,24 +1691,11 @@
         <a href="#" class="logo-link" aria-label="LUWEKO — Nahoru">
           <!-- Luweko logo (SVG) -->
           <svg class="lw-logo footer-logo-svg" viewBox="0 0 946 154" role="img" aria-label="LUWEKO" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="lwBladeF" x1="0.12" y1="0.82" x2="0.62" y2="0.22">
-                <stop offset="0%" stop-color="#061844"/>
-                <stop offset="32%" stop-color="#0b235a"/>
-                <stop offset="68%" stop-color="#ca8a04"/>
-                <stop offset="100%" stop-color="#facc15"/>
-              </linearGradient>
-              <linearGradient id="lwPodRightF" x1="0" y1="0.95" x2="0.45" y2="0.35">
-                <stop offset="0%" stop-color="#a16207"/>
-                <stop offset="35%" stop-color="#eab308"/>
-                <stop offset="100%" stop-color="#fde047"/>
-              </linearGradient>
-            </defs>
             <!-- Brand Icon -->
             <g>
-              <path d="M 4 125 C 24 82, 42 52, 88 26 C 112 13, 128 6, 142 3 C 132 32, 120 58, 109 79 C 72 95, 36 111, 4 125 Z" fill="url(#lwBladeF)"/>
+              <path d="M 4 125 C 24 82, 42 52, 88 26 C 112 13, 128 6, 142 3 C 132 32, 120 58, 109 79 C 72 95, 36 111, 4 125 Z" fill="#FFEF00"/>
               <path d="M 7 132 C 44 116, 80 100, 115 82 C 106 114, 92 138, 64 148 L 26 148 C 12 148, 5 141, 7 132 Z" fill="#061844"/>
-              <path d="M 68 148 C 102 126, 128 102, 144 85 C 149 80, 154 79, 162 79 L 220 79 C 211 112, 194 137, 164 148 Z" fill="url(#lwPodRightF)"/>
+              <path d="M 68 148 C 102 126, 128 102, 144 85 C 149 80, 154 79, 162 79 L 220 79 C 211 112, 194 137, 164 148 Z" fill="#FFEF00"/>
             </g>
             <!-- Wordmark LUWEKO -->
             <g fill="none" stroke="#061844" stroke-width="15.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1756,7 +1708,7 @@
               <path d="M 818 49 L 762 86 L 818 123"/>
               <rect x="838" y="49" width="97" height="74" rx="34" ry="34"/>
             </g>
-            <line x1="627" y1="86" x2="714" y2="86" stroke="#facc15" stroke-width="15.5" stroke-linecap="round"/>
+            <line x1="627" y1="86" x2="714" y2="86" stroke="#FFEF00" stroke-width="15.5" stroke-linecap="round"/>
           </svg>
         </a>
 
